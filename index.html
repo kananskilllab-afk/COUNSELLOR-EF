@@ -60,7 +60,7 @@
             color: var(--text-primary);
             transition: var(--transition);
             min-height: 100vh;
-            overflow-x: hidden;
+            padding: 24px;
         }
 
         h1, h2, h3, h4, h5, h6 {
@@ -68,247 +68,354 @@
             font-weight: 600;
         }
 
-        /* Layout */
-        .app-container {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* Sidebar */
-        .sidebar {
-            width: 280px;
-            background-color: var(--secondary);
-            color: var(--text-light);
-            display: flex;
-            flex-direction: column;
-            padding: 24px;
-            position: fixed;
-            height: 100vh;
-            z-index: 100;
-            transition: var(--transition);
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 32px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .logo-container img {
-            height: 45px;
-            object-fit: contain;
-        }
-
-        .logo-container h2 {
-            font-size: 1.25rem;
-            color: var(--primary);
-            letter-spacing: 0.5px;
-        }
-
-        .nav-menu {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex-grow: 1;
-        }
-
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 12px 16px;
-            border-radius: var(--radius);
-            color: #A0AEC0;
-            text-decoration: none;
-            cursor: pointer;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .nav-item:hover, .nav-item.active {
-            color: var(--text-light);
-            background-color: rgba(255, 255, 255, 0.08);
-        }
-
-        .nav-item.active {
-            border-left: 4px solid var(--primary);
-            background-color: rgba(255, 107, 0, 0.15);
-            color: var(--primary-light);
-        }
-
-        .sidebar-footer {
-            margin-top: auto;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* Main Content */
-        .main-content {
-            flex-grow: 1;
-            margin-left: 280px;
-            padding: 40px;
-            max-width: calc(100% - 280px);
-            transition: var(--transition);
-        }
-
-        /* Top Header */
-        .top-header {
+        /* Header logo */
+        .app-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 32px;
-        }
-
-        .theme-toggle-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            color: var(--text-primary);
-            font-size: 1.4rem;
-            padding: 8px;
-            border-radius: 50%;
-            transition: var(--transition);
-        }
-
-        .theme-toggle-btn:hover {
-            background-color: rgba(255, 107, 0, 0.1);
-            color: var(--primary);
-        }
-
-        /* Screen States */
-        .screen {
-            display: none;
-        }
-
-        .screen.active {
-            display: block;
-            animation: fadeIn 0.4s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Cards & Metrics */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 24px;
-            margin-bottom: 32px;
-        }
-
-        .metric-card {
             background-color: var(--bg-card);
-            padding: 24px;
+            padding: 20px 32px;
             border-radius: var(--radius);
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
             display: flex;
             align-items: center;
+            gap: 2px;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        /* One-pager grid layout */
+        .one-pager-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Sidebar ToC */
+        .toc-sidebar {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            padding: 24px;
+            position: sticky;
+            top: 24px;
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+        }
+
+        .toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .toc-item {
+            display: flex;
             justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
             transition: var(--transition);
         }
 
-        .metric-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        .toc-item:hover, .toc-item.active {
+            background-color: rgba(255, 107, 0, 0.05);
+            color: var(--primary);
+            font-weight: 600;
         }
 
-        .metric-info h3 {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            margin-bottom: 8px;
+        .toc-score {
+            font-size: 0.75rem;
+            background-color: rgba(26, 26, 46, 0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--text-primary);
+        }
+
+        /* Main Scrollable Area */
+        .main-form-area {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Sections */
+        .form-section-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            padding: 32px;
+            scroll-margin-top: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .section-marks {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Floating Score Badge */
+        .floating-score-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            padding: 24px;
+            position: sticky;
+            top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .score-box {
+            background-color: var(--secondary);
+            color: #FFFFFF;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .score-box h3 {
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: #A0AEC0;
+            margin-bottom: 6px;
+        }
+
+        .score-box .score-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        /* Form Details */
+        .form-group-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+        }
+
+        /* Questions */
+        .question-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.02);
+            transition: var(--transition);
+        }
+
+        .question-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            border-color: var(--primary-light);
+        }
+
+        .question-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .question-marks-sub {
+            font-size: 0.75rem;
+            color: var(--primary);
+            background-color: rgba(255, 107, 0, 0.08);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-body);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-item:hover {
+            border-color: var(--primary-light);
+        }
+
+        .option-item.selected {
+            background-color: rgba(255, 107, 0, 0.06);
+            border-color: var(--primary);
+        }
+
+        .option-item input[type="radio"] {
+            accent-color: var(--primary);
+        }
+
+        .option-label {
+            font-size: 0.85rem;
+            flex-grow: 1;
+            cursor: pointer;
+        }
+
+        .option-marks-badge {
+            font-size: 0.75rem;
+            background-color: rgba(26, 26, 46, 0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Voice note styles */
+        .voice-notes-container {
+            margin-top: 14px;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            background-color: var(--bg-body);
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .voice-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--text-secondary);
+            align-self: center;
+        }
+
+        .voice-indicator.recording {
+            background-color: var(--danger);
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(1.3); opacity: 0.5; }
+        }
+
+        /* Dashboard & History Layout */
+        .dashboard-container {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background-color: var(--bg-body);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .metric-value {
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             font-weight: 700;
             color: var(--text-primary);
         }
 
         .metric-icon {
-            font-size: 2rem;
+            font-size: 1.6rem;
             color: var(--primary);
             background-color: rgba(255, 107, 0, 0.1);
-            padding: 16px;
+            padding: 12px;
             border-radius: 50%;
         }
 
-        /* Charts Section */
-        .charts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: 24px;
-            margin-bottom: 32px;
-        }
-
-        .chart-card {
-            background-color: var(--bg-card);
-            padding: 24px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-        }
-
-        .chart-card h3 {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-            color: var(--text-primary);
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 12px;
-        }
-
-        .chart-container {
-            position: relative;
-            height: 300px;
-            width: 100%;
-        }
-
-        /* List & Tables */
-        .list-card {
-            background-color: var(--bg-card);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            padding: 24px;
-        }
-
-        .list-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .search-bar {
-            display: flex;
-            gap: 12px;
-            width: 100%;
-            max-width: 450px;
-        }
-
-        .search-input {
-            flex-grow: 1;
-            padding: 10px 16px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background-color: var(--bg-body);
-            color: var(--text-primary);
-            outline: none;
-            transition: var(--transition);
-        }
-
-        .search-input:focus {
-            border-color: var(--primary);
-        }
-
+        /* Buttons */
         .btn {
             padding: 10px 20px;
             border-radius: 8px;
@@ -349,38 +456,6 @@
             background-color: #d60e34;
         }
 
-        .table-responsive {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-        }
-
-        th {
-            background-color: rgba(26, 26, 46, 0.03);
-            padding: 14px 16px;
-            color: var(--text-secondary);
-            font-weight: 600;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            border-bottom: 2px solid var(--border);
-        }
-
-        td {
-            padding: 16px;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.9rem;
-            color: var(--text-primary);
-        }
-
-        tr:hover td {
-            background-color: rgba(255, 107, 0, 0.02);
-        }
-
         /* Badges */
         .badge {
             padding: 4px 10px;
@@ -396,388 +471,28 @@
         .badge-needs-improvement { background-color: rgba(255, 107, 0, 0.15); color: var(--primary); }
         .badge-critical { background-color: rgba(255, 23, 68, 0.15); color: var(--danger); }
 
-        /* Form Wizard Style */
-        .form-layout {
-            display: grid;
-            grid-template-columns: 280px 1fr 300px;
-            gap: 24px;
-        }
-
-        .form-nav-card {
-            background-color: var(--bg-card);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            padding: 20px;
-            position: sticky;
-            top: 24px;
-            max-height: calc(100vh - 48px);
-            overflow-y: auto;
-        }
-
-        .form-nav-card h4 {
-            margin-bottom: 16px;
-            color: var(--text-primary);
-        }
-
-        .form-nav-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .form-nav-btn {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        table {
             width: 100%;
-            padding: 10px 12px;
-            border-radius: 8px;
-            background: none;
-            border: none;
-            cursor: pointer;
+            border-collapse: collapse;
             text-align: left;
-            font-size: 0.85rem;
+        }
+
+        th {
+            background-color: rgba(26, 26, 46, 0.03);
+            padding: 12px 14px;
             color: var(--text-secondary);
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .form-nav-btn:hover, .form-nav-btn.active {
-            background-color: rgba(255, 107, 0, 0.05);
-            color: var(--primary);
-        }
-
-        .form-nav-btn.active {
             font-weight: 600;
-            background-color: rgba(255, 107, 0, 0.1);
-        }
-
-        .form-nav-score {
-            font-size: 0.75rem;
-            background-color: rgba(26, 26, 46, 0.05);
-            padding: 2px 6px;
-            border-radius: 4px;
-            color: var(--text-primary);
-        }
-
-        .form-main-content {
-            background-color: var(--bg-card);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            padding: 32px;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 12px;
-            margin-bottom: 24px;
-        }
-
-        .section-title {
-            font-size: 1.25rem;
-            color: var(--text-primary);
-        }
-
-        .section-marks {
-            background-color: var(--primary);
-            color: #FFFFFF;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        .form-group-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--text-primary);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background-color: var(--bg-body);
-            color: var(--text-primary);
-            font-family: inherit;
-            font-size: 0.9rem;
-            outline: none;
-            transition: var(--transition);
-        }
-
-        .form-control:focus {
-            border-color: var(--primary);
-        }
-
-        /* Question Options Table / Card */
-        .question-card {
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 24px;
-            background-color: rgba(255, 255, 255, 0.02);
-            transition: var(--transition);
-        }
-
-        .question-card:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-            border-color: var(--primary-light);
-        }
-
-        .question-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: var(--text-primary);
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-
-        .question-marks-sub {
-            font-size: 0.75rem;
-            color: var(--primary);
-            background-color: rgba(255, 107, 0, 0.08);
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .option-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 14px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background-color: var(--bg-body);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .option-item:hover {
-            border-color: var(--primary-light);
-        }
-
-        .option-item.selected {
-            background-color: rgba(255, 107, 0, 0.06);
-            border-color: var(--primary);
-        }
-
-        .option-item input[type="radio"] {
-            accent-color: var(--primary);
-            transform: scale(1.1);
-        }
-
-        .option-label {
             font-size: 0.85rem;
-            flex-grow: 1;
-            cursor: pointer;
+            border-bottom: 2px solid var(--border);
         }
 
-        .option-marks-badge {
-            font-size: 0.75rem;
-            background-color: rgba(26, 26, 46, 0.05);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 600;
-        }
-
-        /* Voice note styles */
-        .voice-notes-container {
-            margin-top: 16px;
-            border: 1px dashed var(--border);
-            border-radius: 8px;
-            padding: 16px;
-            background-color: var(--bg-body);
-        }
-
-        .voice-controls {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        .voice-indicator {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background-color: var(--text-secondary);
-            align-self: center;
-        }
-
-        .voice-indicator.recording {
-            background-color: var(--danger);
-            animation: pulse 1s infinite alternate;
-        }
-
-        @keyframes pulse {
-            from { transform: scale(1); opacity: 1; }
-            to { transform: scale(1.3); opacity: 0.5; }
-        }
-
-        /* Side Assistant */
-        .side-assistant {
-            background-color: var(--bg-card);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            padding: 20px;
-            position: sticky;
-            top: 24px;
-            max-height: calc(100vh - 48px);
-            overflow-y: auto;
-        }
-
-        .assistant-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        td {
+            padding: 14px;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 12px;
-            margin-bottom: 16px;
-            color: var(--primary);
-        }
-
-        .assistant-body {
-            font-size: 0.85rem;
-            line-height: 1.5;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .tip-box {
-            background-color: rgba(255, 107, 0, 0.04);
-            border-left: 3px solid var(--primary);
-            padding: 10px;
-            border-radius: 0 6px 6px 0;
-        }
-
-        .alert-box {
-            background-color: rgba(255, 23, 68, 0.04);
-            border-left: 3px solid var(--danger);
-            padding: 10px;
-            border-radius: 0 6px 6px 0;
-            color: var(--danger);
-        }
-
-        /* Float Progress bar on top */
-        .progress-header {
-            background-color: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 16px 24px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            margin-bottom: 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .progress-container {
-            flex-grow: 1;
-            height: 10px;
-            background-color: var(--bg-body);
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background-color: var(--primary);
-            width: 0%;
-            transition: var(--transition);
-        }
-
-        .progress-text {
-            font-weight: 600;
             font-size: 0.9rem;
-            white-space: nowrap;
         }
 
-        .score-display-card {
-            background-color: var(--secondary);
-            color: #FFFFFF;
-            padding: 12px 20px;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .score-display-num {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-light);
-        }
-
-        /* Settings CSS */
-        .settings-card {
-            background-color: var(--bg-card);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            padding: 32px;
-            max-width: 650px;
-            margin: 0 auto;
-        }
-
-        /* Toast notification */
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background-color: var(--secondary);
-            color: var(--text-light);
-            padding: 16px 24px;
-            border-radius: var(--radius);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            z-index: 1000;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: var(--transition);
-            pointer-events: none;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .toast-success { border-left: 4px solid var(--success); }
-        .toast-error { border-left: 4px solid var(--danger); }
-
-        /* Dialog / Modal */
+        /* Modals */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -807,12 +522,6 @@
             overflow-y: auto;
             padding: 32px;
             position: relative;
-            animation: modalScale 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        @keyframes modalScale {
-            from { transform: scale(0.95); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
         }
 
         .close-modal {
@@ -822,342 +531,245 @@
             font-size: 1.5rem;
             cursor: pointer;
             color: var(--text-secondary);
-            transition: var(--transition);
         }
 
         .close-modal:hover {
             color: var(--danger);
         }
 
-        .report-section {
-            margin-bottom: 24px;
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--secondary);
+            color: var(--text-light);
+            padding: 16px 24px;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            pointer-events: none;
         }
 
-        .report-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 24px;
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        /* Responsive */
+        /* Toggle Button */
+        .toggle-section-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .toggle-section-btn:hover {
+            text-decoration: underline;
+        }
+
         @media (max-width: 1200px) {
-            .form-layout {
+            .one-pager-grid {
                 grid-template-columns: 1fr 300px;
             }
-            .form-nav-card {
+            .toc-sidebar {
                 display: none;
             }
         }
 
         @media (max-width: 992px) {
-            .sidebar {
-                width: 70px;
-                padding: 16px 8px;
-            }
-            .logo-container h2, .sidebar-footer span, .nav-item span {
-                display: none;
-            }
-            .logo-container {
-                justify-content: center;
-                padding-bottom: 12px;
-            }
-            .main-content {
-                margin-left: 70px;
-                max-width: calc(100% - 70px);
-                padding: 24px;
-            }
-            .form-layout {
+            .one-pager-grid {
                 grid-template-columns: 1fr;
             }
-            .side-assistant {
+            .floating-score-card {
                 position: relative;
                 top: 0;
-                max-height: none;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="app-container">
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
-            <div class="logo-container">
-                <img src="https://assets.kanan.co/kanan-visa/travelwithkanan_logo.png" alt="Kanan Logo">
-                <h2>Kanan.co</h2>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="logo-text">
+            kanan<span>.co</span>
+        </div>
+        <div style="font-family: 'Poppins', sans-serif; font-size: 1.1rem; font-weight: 600;">
+            Counsellor Evaluation System
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <button class="btn btn-secondary" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-moon" id="theme-icon"></i> Mode
+            </button>
+            <button class="btn btn-secondary" onclick="openSettingsModal()">
+                <i class="fa-solid fa-cog"></i> Settings
+            </button>
+        </div>
+    </header>
+
+    <!-- Dashboard Analytics View (Collapsible) -->
+    <section class="dashboard-container" id="dashboard-section">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+            <h2 style="font-size: 1.2rem;"><i class="fa-solid fa-chart-line"></i> Dashboard Analytics</h2>
+            <button class="toggle-section-btn" onclick="toggleDashboardContent()">Collapse Dashboard</button>
+        </div>
+        
+        <div id="dashboard-collapsible-content">
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div>
+                        <div style="color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase;">Total Evaluations</div>
+                        <div class="metric-value" id="metric-total-evals">0</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                </div>
+                <div class="metric-card">
+                    <div>
+                        <div style="color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase;">Average Score</div>
+                        <div class="metric-value" id="metric-avg-score">0.0 / 50</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-star"></i></div>
+                </div>
+                <div class="metric-card">
+                    <div>
+                        <div style="color: var(--text-secondary); font-size: 0.8rem; text-transform: uppercase;">Outstanding Ratio</div>
+                        <div class="metric-value" id="metric-outstanding-pct">0%</div>
+                    </div>
+                    <div class="metric-icon"><i class="fa-solid fa-trophy"></i></div>
+                </div>
             </div>
-            <nav class="nav-menu">
-                <a class="nav-item active" onclick="switchScreen('dashboard')">
-                    <i class="fa-solid fa-chart-line"></i>
-                    <span>Dashboard</span>
-                </a>
-                <a class="nav-item" onclick="startNewEvaluation()">
-                    <i class="fa-solid fa-plus-circle"></i>
-                    <span>New Evaluation</span>
-                </a>
-                <a class="nav-item" onclick="switchScreen('history')">
-                    <i class="fa-solid fa-history"></i>
-                    <span>History</span>
-                </a>
-                <a class="nav-item" onclick="switchScreen('settings')">
-                    <i class="fa-solid fa-cog"></i>
-                    <span>Settings</span>
-                </a>
-            </nav>
-            <div class="sidebar-footer">
-                <span style="font-size: 0.8rem; color: #A0AEC0;">Version 2.0 (AI Sync)</span>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px; margin-bottom: 24px;">
+                <div style="height: 250px; position: relative;">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+                <div style="height: 250px; position: relative;">
+                    <canvas id="branchChart"></canvas>
+                </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Main Grid Layout -->
+    <div class="one-pager-grid">
+        
+        <!-- Left Table of Contents / Sidebar Navigator -->
+        <aside class="toc-sidebar">
+            <h4 style="margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">ToC Navigation</h4>
+            <ul class="toc-list" id="toc-list-container">
+                <!-- Loaded dynamically -->
+            </ul>
         </aside>
 
-        <!-- Main Body -->
-        <main class="main-content">
-            <!-- Header bar -->
-            <header class="top-header">
-                <div>
-                    <h1 id="screen-title">Dashboard</h1>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem;" id="screen-subtitle">Overview of counsellor performance</p>
+        <!-- Center Main Form Area -->
+        <main class="main-form-area">
+            <form id="evaluation-form" onsubmit="saveEvaluation(event)">
+                <div id="sections-form-container" style="display: flex; flex-direction: column; gap: 24px;">
+                    <!-- Loaded dynamically -->
                 </div>
-                <div style="display: flex; align-items: center; gap: 20px;">
-                    <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
-                        <i class="fa-solid fa-moon"></i>
-                    </button>
-                    <div style="text-align: right;">
-                        <div style="font-weight: 600;" id="user-display-name">Evaluator Admin</div>
-                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Vigilance Officer</div>
-                    </div>
+                
+                <div style="background-color: var(--bg-card); padding: 24px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
+                    <button type="submit" class="btn btn-primary" style="background-color: var(--success);"><i class="fa-solid fa-save"></i> Submit Evaluation</button>
                 </div>
-            </header>
+            </form>
 
-            <!-- 1. DASHBOARD SCREEN -->
-            <section id="dashboard-screen" class="screen active">
-                <div class="metrics-grid">
-                    <div class="metric-card">
-                        <div class="metric-info">
-                            <h3>Total Evaluations</h3>
-                            <div class="metric-value" id="metric-total-evals">0</div>
-                        </div>
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-clipboard-list"></i>
-                        </div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-info">
-                            <h3>Average Score</h3>
-                            <div class="metric-value" id="metric-avg-score">0.0 / 50</div>
-                        </div>
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                    </div>
-                    <div class="metric-card">
-                        <div class="metric-info">
-                            <h3>Outstanding Ratio</h3>
-                            <div class="metric-value" id="metric-outstanding-pct">0%</div>
-                        </div>
-                        <div class="metric-icon">
-                            <i class="fa-solid fa-trophy"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="charts-grid">
-                    <div class="chart-card">
-                        <h3>Performance Level Distribution</h3>
-                        <div class="chart-container">
-                            <canvas id="performanceChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="chart-card">
-                        <h3>Branch-wise Performance Comparison</h3>
-                        <div class="chart-container">
-                            <canvas id="branchChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="list-card">
-                    <div class="list-header">
-                        <h3>Recent Evaluations</h3>
-                        <button class="btn btn-primary" onclick="startNewEvaluation()">
-                            <i class="fa-solid fa-plus"></i> New Evaluation
+            <!-- History List Table -->
+            <section class="dashboard-container" style="margin-top: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
+                    <h2 style="font-size: 1.2rem;"><i class="fa-solid fa-history"></i> Saved Evaluations Logs</h2>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="exportFullDataExcel()">
+                            <i class="fa-solid fa-file-excel"></i> Excel
+                        </button>
+                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="exportDataJSON()">
+                            <i class="fa-solid fa-download"></i> Backup
                         </button>
                     </div>
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Counsellor</th>
-                                    <th>Officer</th>
-                                    <th>Date</th>
-                                    <th>Branch</th>
-                                    <th>Score</th>
-                                    <th>Level</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="recent-evaluations-body">
-                                <!-- Dynamic rows -->
-                            </tbody>
-                        </table>
-                    </div>
                 </div>
-            </section>
-
-            <!-- 2. EVALUATION FORM SCREEN -->
-            <section id="evaluation-screen" class="screen">
-                <div class="progress-header">
-                    <div style="flex-grow: 1;">
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-                            <span class="progress-text">Form Completion</span>
-                            <span class="progress-text" id="progress-percentage">0%</span>
-                        </div>
-                        <div class="progress-container">
-                            <div class="progress-bar" id="form-progress-bar"></div>
-                        </div>
-                    </div>
-                    <div class="score-display-card">
-                        <div style="font-size: 0.75rem; text-transform: uppercase;">Current Score</div>
-                        <div class="score-display-num" id="current-live-score">0.0 / 50</div>
-                        <div style="font-size: 0.75rem; font-weight: 600;" id="live-performance-level">Critical</div>
-                    </div>
+                <div style="margin-bottom: 16px;">
+                    <input type="text" class="form-control" id="history-search" placeholder="Search by counsellor, branch, officer..." oninput="filterHistory()">
                 </div>
-
-                <div class="form-layout">
-                    <!-- Left Mini Map -->
-                    <aside class="form-nav-card">
-                        <h4>Sections</h4>
-                        <nav class="form-nav-list" id="form-sections-nav">
-                            <!-- Dynamic nav items -->
-                        </nav>
-                    </aside>
-
-                    <!-- Main Form Section -->
-                    <div class="form-main-content">
-                        <form id="evaluation-form" onsubmit="saveEvaluation(event)">
-                            
-                            <!-- Dynamic Sections are loaded here -->
-                            <div id="form-section-container"></div>
-
-                            <div style="display: flex; justify-content: space-between; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border);">
-                                <button type="button" class="btn btn-secondary" id="btn-prev-section" onclick="navigateFormSection(-1)">
-                                    <i class="fa-solid fa-arrow-left"></i> Previous Section
-                                </button>
-                                <button type="button" class="btn btn-primary" id="btn-next-section" onclick="navigateFormSection(1)">
-                                    Next Section <i class="fa-solid fa-arrow-right"></i>
-                                </button>
-                                <button type="submit" class="btn btn-primary" id="btn-submit-form" style="display: none; background-color: var(--success);">
-                                    <i class="fa-solid fa-save"></i> Save Evaluation
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Right Assistant / Context Helper -->
-                    <aside class="side-assistant">
-                        <div class="assistant-header">
-                            <i class="fa-solid fa-robot"></i>
-                            <h3>Smart Evaluation Assistant</h3>
-                        </div>
-                        <div class="assistant-body" id="assistant-body-content">
-                            <div class="tip-box">
-                                <strong>System Note:</strong> Fill out Section 0 to initialize the form.
-                            </div>
-                        </div>
-                    </aside>
-                </div>
-            </section>
-
-            <!-- 3. HISTORY SCREEN -->
-            <section id="history-screen" class="screen">
-                <div class="list-card">
-                    <div class="list-header" style="flex-wrap: wrap; gap: 16px;">
-                        <div class="search-bar">
-                            <input type="text" class="search-input" id="history-search" placeholder="Search by counsellor, branch, officer..." oninput="filterHistory()">
-                        </div>
-                        <div style="display: flex; gap: 10px;">
-                            <button class="btn btn-secondary" onclick="exportFullDataExcel()">
-                                <i class="fa-solid fa-file-excel"></i> Export All Excel
-                            </button>
-                            <label class="btn btn-secondary" style="cursor: pointer; display: inline-flex; align-items: center;">
-                                <i class="fa-solid fa-upload"></i> Import JSON
-                                <input type="file" id="import-json-file" style="display:none;" onchange="importDataJSON(event)">
-                            </label>
-                            <button class="btn btn-secondary" onclick="exportDataJSON()">
-                                <i class="fa-solid fa-download"></i> Backup JSON
-                            </button>
-                        </div>
-                    </div>
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Counsellor</th>
-                                    <th>Vigilance Officer</th>
-                                    <th>Date</th>
-                                    <th>Branch</th>
-                                    <th>Product</th>
-                                    <th>Score</th>
-                                    <th>Level</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="history-table-body">
-                                <!-- Dynamic rows -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. SETTINGS SCREEN -->
-            <section id="settings-screen" class="screen">
-                <div class="settings-card">
-                    <h3 style="margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 12px;">Configuration Panel</h3>
-                    <div class="form-group">
-                        <label for="settings-api-key">OpenAI API Key</label>
-                        <input type="password" class="form-control" id="settings-api-key" placeholder="sk-...">
-                        <span style="font-size: 0.75rem; color: var(--text-secondary);">Your API key is saved locally in your browser and used only to power the Smart Assistant & AI features.</span>
-                    </div>
-                    <div class="form-group">
-                        <label for="settings-officer">Default Vigilance Officer</label>
-                        <input type="text" class="form-control" id="settings-officer" placeholder="Enter your name">
-                    </div>
-                    <div class="form-group">
-                        <label for="settings-branches">Available Branches (Comma separated)</label>
-                        <input type="text" class="form-control" id="settings-branches" value="Vadodara, Ahmedabad, Surat, Vallabh Vidyanagar, Bardoli, Bengaluru, Other">
-                    </div>
-                    <div class="form-group">
-                        <label for="settings-countries">Destination Countries (Comma separated)</label>
-                        <input type="text" class="form-control" id="settings-countries" value="USA, Canada, UK, Australia, Germany, New Zealand, Other">
-                    </div>
-                    <button class="btn btn-primary" onclick="saveSettings()">
-                        <i class="fa-solid fa-save"></i> Save Settings
-                    </button>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Counsellor</th>
+                                <th>Officer</th>
+                                <th>Date</th>
+                                <th>Branch</th>
+                                <th>Score</th>
+                                <th>Level</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            <!-- Dynamic logs -->
+                        </tbody>
+                    </table>
                 </div>
             </section>
         </main>
+
+        <!-- Right Floating Score Tracker -->
+        <aside class="floating-score-card">
+            <div class="score-box">
+                <h3>Live Quality Score</h3>
+                <div class="score-value" id="live-score">0.0 / 50</div>
+                <span class="badge badge-critical" id="live-badge" style="margin-top: 8px; font-size: 0.8rem;">Critical</span>
+            </div>
+
+            <!-- Context Assistant Tips -->
+            <div style="border-top: 1px solid var(--border); padding-top: 16px;">
+                <h4 style="margin-bottom: 10px; color: var(--primary);"><i class="fa-solid fa-robot"></i> Smart Assistant</h4>
+                <div id="assistant-tips" style="font-size: 0.825rem; line-height: 1.4; color: var(--text-secondary);">
+                    Select a section to view targeted checklist guidelines.
+                </div>
+            </div>
+        </aside>
     </div>
 
-    <!-- REPORT / DETAIL MODAL -->
-    <div class="modal-overlay" id="detail-modal">
+    <!-- Configuration Modal -->
+    <div class="modal-overlay" id="settings-modal">
         <div class="modal-container">
-            <span class="close-modal" onclick="closeModal()">&times;</span>
-            <div id="modal-content-area">
-                <!-- Content will load dynamically -->
+            <span class="close-modal" onclick="closeSettingsModal()">&times;</span>
+            <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">Settings Config</h3>
+            <div class="form-group">
+                <label for="settings-api-key">OpenAI API Key</label>
+                <input type="password" class="form-control" id="settings-api-key" placeholder="sk-...">
             </div>
+            <div class="form-group">
+                <label for="settings-officer">Default Vigilance Officer</label>
+                <input type="text" class="form-control" id="settings-officer" placeholder="Name">
+            </div>
+            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
         </div>
     </div>
 
-    <!-- TOAST NOTIFICATION -->
+    <!-- Report / Details Modal -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-container">
+            <span class="close-modal" onclick="closeDetailModal()">&times;</span>
+            <div id="modal-content-area"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
     <div class="toast" id="toast-notification">
-        <i class="fa-solid fa-info-circle"></i>
         <span id="toast-message">Notification Message</span>
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
     <script>
-        // Evaluation Form Schema Definitions
+        // Copy the schema definitions from index.html we created earlier
         const FORM_SECTIONS = [
             {
                 id: 0,
@@ -1567,19 +1179,14 @@
             }
         ];
 
-        // State variables
         let appState = {
-            currentScreen: 'dashboard',
             evaluations: [],
             currentForm: {
                 metadata: {},
                 answers: {},
                 notes: {},
-                score: 0,
-                maxScore: 50,
-                completed: false
+                score: 0
             },
-            currentFormSectionIdx: 0,
             settings: {
                 apiKey: '',
                 defaultOfficer: '',
@@ -1589,952 +1196,482 @@
             theme: 'light'
         };
 
-        // Chart instances
         let performanceChartInstance = null;
         let branchChartInstance = null;
-
-        // Speech recognition variable
         let recognition = null;
         let activeVoiceTextareaId = null;
 
-        // Init App
         window.addEventListener('DOMContentLoaded', () => {
             loadSettings();
             loadEvaluations();
             initSpeechRecognition();
+            initOnePager();
             renderDashboard();
-            checkUrlParams();
         });
 
-        // Theme Toggle
         function toggleTheme() {
             const html = document.documentElement;
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
             html.setAttribute('data-theme', newTheme);
             appState.theme = newTheme;
-            
-            const btn = document.querySelector('.theme-toggle-btn i');
-            if (newTheme === 'dark') {
-                btn.className = 'fa-solid fa-sun';
-            } else {
-                btn.className = 'fa-solid fa-moon';
-            }
-            saveLocalSettings();
+            document.getElementById('theme-icon').className = newTheme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
             renderCharts();
         }
 
-        // Switch Screen
-        function switchScreen(screenId) {
-            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            
-            document.getElementById(`${screenId}-screen`).classList.add('active');
-            
-            // Find active nav item
-            const navLink = Array.from(document.querySelectorAll('.nav-item')).find(n => 
-                n.getAttribute('onclick').includes(screenId) || 
-                (screenId === 'new-eval' && n.getAttribute('onclick').includes('startNewEvaluation'))
-            );
-            if (navLink) navLink.classList.add('active');
-
-            // Header titles
-            const titles = {
-                dashboard: { title: "Dashboard", subtitle: "Overview of counsellor performance" },
-                evaluation: { title: "New Evaluation Form", subtitle: "Evaluation system wizard" },
-                history: { title: "Evaluation History", subtitle: "Saved evaluations list" },
-                settings: { title: "Settings", subtitle: "Configure variables and credentials" }
-            };
-            
-            if (titles[screenId]) {
-                document.getElementById('screen-title').innerText = titles[screenId].title;
-                document.getElementById('screen-subtitle').innerText = titles[screenId].subtitle;
-            }
-
-            appState.currentScreen = screenId;
-            
-            if (screenId === 'dashboard') {
-                renderDashboard();
-            } else if (screenId === 'history') {
-                renderHistory();
-            }
-        }
-
-        // Toast helper
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast-notification');
-            const msgSpan = document.getElementById('toast-message');
-            msgSpan.innerText = message;
-            toast.className = `toast show toast-${type}`;
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
-
-        // Settings LocalStorage
         function loadSettings() {
             const saved = localStorage.getItem('kanan_evaluation_settings');
             if (saved) {
-                try {
-                    appState.settings = JSON.parse(saved);
-                } catch(e) {
-                    console.error("Failed to parse settings", e);
-                }
+                appState.settings = JSON.parse(saved);
             }
             document.getElementById('settings-api-key').value = appState.settings.apiKey || '';
             document.getElementById('settings-officer').value = appState.settings.defaultOfficer || '';
-            document.getElementById('settings-branches').value = appState.settings.branches.join(', ');
-            document.getElementById('settings-countries').value = appState.settings.countries.join(', ');
-            document.getElementById('user-display-name').innerText = appState.settings.defaultOfficer || 'Evaluator Admin';
         }
 
         function saveSettings() {
-            const apiKey = document.getElementById('settings-api-key').value.trim();
-            const officer = document.getElementById('settings-officer').value.trim();
-            const branchesStr = document.getElementById('settings-branches').value;
-            const countriesStr = document.getElementById('settings-countries').value;
-
-            appState.settings.apiKey = apiKey;
-            appState.settings.defaultOfficer = officer;
-            appState.settings.branches = branchesStr.split(',').map(s => s.trim()).filter(s => s);
-            appState.settings.countries = countriesStr.split(',').map(s => s.trim()).filter(s => s);
-
-            saveLocalSettings();
-            showToast("Settings saved successfully!");
-            document.getElementById('user-display-name').innerText = officer || 'Evaluator Admin';
-            switchScreen('dashboard');
-        }
-
-        function saveLocalSettings() {
+            appState.settings.apiKey = document.getElementById('settings-api-key').value.trim();
+            appState.settings.defaultOfficer = document.getElementById('settings-officer').value.trim();
             localStorage.setItem('kanan_evaluation_settings', JSON.stringify(appState.settings));
+            closeSettingsModal();
+            showToast("Settings Saved!");
         }
 
-        // Evaluations LocalStorage
         function loadEvaluations() {
             const saved = localStorage.getItem('kanan_evaluations');
             if (saved) {
-                try {
-                    appState.evaluations = JSON.parse(saved);
-                } catch(e) {
-                    console.error("Failed to parse evaluations", e);
-                }
+                appState.evaluations = JSON.parse(saved);
             } else {
-                // Seed mock data for beautiful charts on first load
-                const mockEvaluations = generateMockData();
-                appState.evaluations = mockEvaluations;
-                localStorage.setItem('kanan_evaluations', JSON.stringify(mockEvaluations));
+                appState.evaluations = generateMockData();
+                localStorage.setItem('kanan_evaluations', JSON.stringify(appState.evaluations));
             }
         }
 
-        function getScoreLevel(score) {
-            if (score >= 45) return { text: "Outstanding", color: "badge-outstanding", rating: "⭐" };
-            if (score >= 38) return { text: "Excellent", color: "badge-excellent", rating: "★" };
-            if (score >= 30) return { text: "Good", color: "badge-good", rating: "✓" };
-            if (score >= 20) return { text: "Needs Improvement", color: "badge-needs-improvement", rating: "⚠️" };
-            return { text: "Critical Action Required", color: "badge-critical", rating: "❌" };
-        }
-
-        // Mock Seed Data Generator
         function generateMockData() {
-            const names = ["Aarav Shah", "Priya Patel", "Rohan Sharma", "Sneha Rao", "Kabir Mehta"];
-            const officers = ["Rajesh Kumar", "Amit Joshi", "Sunita Nair"];
-            const branches = ["Vadodara", "Ahmedabad", "Surat", "Vallabh Vidyanagar"];
-            const countries = ["USA", "Canada", "UK", "Australia"];
-            const products = ["IELTS + Canada Visa", "USA Admission Combo", "UK Intake Package"];
-            
+            const names = ["Aarav Shah", "Priya Patel", "Rohan Sharma"];
+            const branches = ["Vadodara", "Ahmedabad", "Surat"];
             let data = [];
-            for (let i = 0; i < 8; i++) {
-                const score = Math.floor(Math.random() * 25) + 25; // 25 to 50
-                const level = getScoreLevel(score).text;
-                const d = new Date();
-                d.setDate(d.getDate() - (i * 3));
+            for (let i = 0; i < 5; i++) {
+                const score = Math.floor(Math.random() * 20) + 30; // 30 to 50
                 data.push({
-                    id: 'eval_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                    id: 'eval_' + Date.now() + '_' + i,
                     metadata: {
-                        officer: officers[i % officers.length],
+                        officer: "Rajesh Kumar",
                         counsellor: names[i % names.length],
-                        date: d.toISOString().split('T')[0],
+                        date: new Date().toISOString().split('T')[0],
                         timeIn: "10:00",
                         timeOut: "11:00",
                         branch: branches[i % branches.length],
-                        country: countries[i % countries.length],
-                        product: products[i % products.length]
+                        country: "Canada",
+                        product: "IELTS Combo"
                     },
-                    answers: {
-                        q1: i % 2 === 0 ? 2 : 1,
-                        q2: 2,
-                        q3: i % 3 === 0 ? 0.5 : 1,
-                        q4: 2,
-                        q5: 2,
-                        q6: i % 4 === 0 ? 1 : 2,
-                        q7: 2,
-                        q8: 1,
-                        q9: 2,
-                        q10: 1,
-                        q11: 2,
-                        q12: 2,
-                        q13: 3,
-                        q14: 1,
-                        q15: 3,
-                        q16: 1,
-                        q17: 3,
-                        q18: 2,
-                        q19: 1,
-                        q20: 2,
-                        q21: 1,
-                        q22: 1,
-                        q23: 2,
-                        q24: 1,
-                        q25: 1,
-                        q26: 2,
-                        q27: i % 5 === 0 ? 0 : 2,
-                        q28: 2,
-                        q29: 1,
-                        q30: i % 3 === 0 ? 4 : 5,
-                        q31: "Good communications and follow-ups. Differentiators were properly explained.",
-                        q32: "No"
-                    },
+                    answers: { q1: 2, q2: 2, q3: 1, q4: 2, q5: 2, q6: 2, q7: 2, q8: 1, q9: 2, q10: 1, q11: 2, q12: 2, q13: 3, q14: 1, q15: 3, q16: 1, q17: 3, q18: 2, q19: 1, q20: 2, q21: 1, q22: 1, q23: 2, q24: 1, q25: 1, q26: 2, q27: 2, q28: 2, q29: 1, q30: 5, q31: "Great job!", q32: "No" },
                     notes: {},
                     score: score,
-                    maxScore: 50,
-                    level: level,
-                    timestamp: d.getTime()
+                    timestamp: Date.now() - (i * 86400000)
                 });
             }
             return data;
         }
 
-        // Render Dashboard
-        function renderDashboard() {
-            document.getElementById('metric-total-evals').innerText = appState.evaluations.length;
+        function getScoreLevel(score) {
+            if (score >= 45) return { text: "Outstanding", color: "badge-outstanding" };
+            if (score >= 38) return { text: "Excellent", color: "badge-excellent" };
+            if (score >= 30) return { text: "Good", color: "badge-good" };
+            if (score >= 20) return { text: "Needs Improvement", color: "badge-needs-improvement" };
+            return { text: "Critical Action Required", color: "badge-critical" };
+        }
+
+        function initOnePager() {
+            // Render Side Navigation
+            const toc = document.getElementById('toc-list-container');
+            toc.innerHTML = '';
             
-            let totalScore = 0;
-            let outstandingCount = 0;
-            appState.evaluations.forEach(ev => {
-                totalScore += ev.score;
-                if (ev.score >= 45) outstandingCount++;
+            // Render Sections Form Container
+            const form = document.getElementById('sections-form-container');
+            form.innerHTML = '';
+
+            FORM_SECTIONS.forEach((sect, idx) => {
+                // ToC Button
+                const li = document.createElement('li');
+                li.className = `toc-item ${idx === 0 ? 'active' : ''}`;
+                li.setAttribute('onclick', `scrollToSection('section-${sect.id}')`);
+                li.id = `toc-item-${sect.id}`;
+                li.innerHTML = `
+                    <span>${sect.name}</span>
+                    <span class="toc-score" id="toc-score-${sect.id}">-</span>
+                `;
+                toc.appendChild(li);
+
+                // Section HTML Card
+                const card = document.createElement('div');
+                card.className = 'form-section-card';
+                card.id = `section-${sect.id}`;
+                
+                const headerHtml = `
+                    <div class="section-header">
+                        <h3 class="section-title">Section ${sect.id}: ${sect.name}</h3>
+                        ${sect.maxMarks > 0 ? `<span class="section-marks">Max: ${sect.maxMarks}</span>` : ''}
+                    </div>
+                `;
+
+                let bodyHtml = '';
+                if (sect.id === 0) {
+                    // Session Details fields
+                    bodyHtml = `<div class="form-group-row">`;
+                    sect.fields.forEach(f => {
+                        let input = '';
+                        if (f.type === 'select') {
+                            const options = appState.settings[f.optionsKey] || [];
+                            input = `<select class="form-control" id="meta-${f.id}" onchange="updateMeta('${f.id}', this.value)" required>
+                                ${options.map(o => `<option value="${o}">${o}</option>`).join('')}
+                            </select>`;
+                        } else {
+                            const defaultVal = f.id === 'officer' ? appState.settings.defaultOfficer : (f.id === 'date' ? new Date().toISOString().split('T')[0] : '');
+                            input = `<input type="${f.type}" class="form-control" id="meta-${f.id}" value="${defaultVal}" oninput="updateMeta('${f.id}', this.value)" required>`;
+                            if (defaultVal) {
+                                updateMeta(f.id, defaultVal);
+                            }
+                        }
+                        bodyHtml += `
+                            <div class="form-group">
+                                <label>${f.label}</label>
+                                ${input}
+                            </div>
+                        `;
+                    });
+                    bodyHtml += `</div>`;
+                } else if (sect.questions) {
+                    // Questions
+                    sect.questions.forEach(q => {
+                        bodyHtml += `
+                            <div class="question-card">
+                                <div class="question-title">
+                                    <span>${q.text}</span>
+                                    <span class="question-marks-sub">[${q.max} Marks]</span>
+                                </div>
+                                <div class="options-list">
+                                    ${q.options.map((opt, optIdx) => `
+                                        <div class="option-item" onclick="selectOption('${q.id}', ${opt.marks}, ${optIdx}, this, ${sect.id})">
+                                            <input type="radio" name="${q.id}" id="opt-${q.id}-${optIdx}" value="${opt.marks}">
+                                            <span class="option-label">${opt.text}</span>
+                                            <span class="option-marks-badge">${opt.marks} Marks</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="voice-notes-container">
+                                    <div class="voice-controls">
+                                        <button type="button" class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="startVoice('${q.id}')">
+                                            <i class="fa-solid fa-microphone"></i> Dictate Notes
+                                        </button>
+                                        <div class="voice-indicator" id="indicator-${q.id}"></div>
+                                    </div>
+                                    <textarea class="form-control" id="note-${q.id}" rows="2" placeholder="Dictate or type observations..." oninput="updateNote('${q.id}', this.value)"></textarea>
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else if (sect.id === 12) {
+                    // Overall Evaluation Section
+                    sect.fields.forEach(f => {
+                        let input = '';
+                        if (f.type === 'rating') {
+                            input = `<select class="form-control" id="field-${f.id}" onchange="updateAnswer('${f.id}', this.value)">
+                                <option value="1">1 — Poor</option>
+                                <option value="2">2 — Below Average</option>
+                                <option value="3" selected>3 — Average</option>
+                                <option value="4">4 — Good</option>
+                                <option value="5">5 — Excellent</option>
+                            </select>`;
+                            updateAnswer(f.id, 3);
+                        } else if (f.type === 'hrconcern') {
+                            input = `<select class="form-control" id="field-${f.id}" onchange="updateAnswer('${f.id}', this.value)">
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>`;
+                            updateAnswer(f.id, 'No');
+                        } else {
+                            input = `<textarea class="form-control" id="field-${f.id}" rows="3" placeholder="Enter suggestions..." oninput="updateAnswer('${f.id}', this.value)"></textarea>`;
+                        }
+                        bodyHtml += `
+                            <div class="form-group">
+                                <label>${f.label}</label>
+                                ${input}
+                            </div>
+                        `;
+                    });
+                }
+
+                card.innerHTML = headerHtml + bodyHtml;
+                form.appendChild(card);
             });
-            const avg = appState.evaluations.length > 0 ? (totalScore / appState.evaluations.length).toFixed(1) : "0.0";
-            const outstandingPct = appState.evaluations.length > 0 ? Math.round((outstandingCount / appState.evaluations.length) * 100) : 0;
+
+            // Set up scroll listener to update active ToC link
+            window.addEventListener('scroll', handleScrollHighlight);
+        }
+
+        function handleScrollHighlight() {
+            let activeId = 0;
+            FORM_SECTIONS.forEach(sect => {
+                const el = document.getElementById(`section-${sect.id}`);
+                if (el && window.scrollY >= (el.offsetTop - 100)) {
+                    activeId = sect.id;
+                }
+            });
+            document.querySelectorAll('.toc-item').forEach(el => el.classList.remove('active'));
+            const activeToc = document.getElementById(`toc-item-${activeId}`);
+            if (activeToc) {
+                activeToc.classList.add('active');
+                updateAssistantTips(activeId);
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            const el = document.getElementById(sectionId);
+            if (el) {
+                window.scrollTo({
+                    top: el.offsetTop - 40,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function updateMeta(id, val) {
+            appState.currentForm.metadata[id] = val;
+        }
+
+        function updateAnswer(id, val) {
+            appState.currentForm.answers[id] = val;
+        }
+
+        function updateNote(id, val) {
+            appState.currentForm.notes[id] = val;
+        }
+
+        function selectOption(qId, score, optIdx, element, sectId) {
+            const parent = element.parentElement;
+            parent.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
             
-            document.getElementById('metric-avg-score').innerText = `${avg} / 50`;
-            document.getElementById('metric-outstanding-pct').innerText = `${outstandingPct}%`;
+            const radio = element.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+
+            appState.currentForm.answers[qId] = score;
+            
+            // Update section subtotal in sidebar ToC
+            updateSectionSubtotal(sectId);
+            calculateLiveScore();
+        }
+
+        function updateSectionSubtotal(sectId) {
+            const sect = FORM_SECTIONS.find(s => s.id === sectId);
+            if (!sect || !sect.questions) return;
+            
+            let sum = 0;
+            sect.questions.forEach(q => {
+                const ans = appState.currentForm.answers[q.id];
+                if (ans !== undefined) sum += Number(ans);
+            });
+            
+            const badge = document.getElementById(`toc-score-${sectId}`);
+            if (badge) badge.innerText = `${sum}/${sect.maxMarks}`;
+        }
+
+        function calculateLiveScore() {
+            let sum = 0;
+            FORM_SECTIONS.forEach(s => {
+                if (s.questions) {
+                    s.questions.forEach(q => {
+                        const ans = appState.currentForm.answers[q.id];
+                        if (ans !== undefined) sum += Number(ans);
+                    });
+                }
+            });
+            appState.currentForm.score = sum;
+            document.getElementById('live-score').innerText = `${sum.toFixed(1)} / 50`;
+            
+            const lvl = getScoreLevel(sum);
+            const badge = document.getElementById('live-badge');
+            badge.innerText = lvl.text;
+            badge.className = `badge ${lvl.color}`;
+        }
+
+        function updateAssistantTips(sectId) {
+            const tipsEl = document.getElementById('assistant-tips');
+            const tips = {
+                0: "Ensure Session Details (date, time, location) match the ERP scheduler.",
+                1: "Arrival Standard: Greet with personal greeting + smile within 30 seconds of client arrival.",
+                5: "Academics: If Non-Band enquiry is discussed, pick the 'Not Applicable — Non-Band Enquiry' option to preserve points.",
+                11: "Closing Actions: Complete QR/WhatsApp group tasks before escorting the client out."
+            };
+            tipsEl.innerText = tips[sectId] || "Evaluate checklist requirements carefully. You can use speech-to-text dictation to take notes.";
+        }
+
+        // Voice dictation
+        function initSpeechRecognition() {
+            const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (Speech) {
+                recognition = new Speech();
+                recognition.continuous = false;
+                recognition.onresult = (e) => {
+                    const transcript = e.results[0][0].transcript;
+                    if (activeVoiceTextareaId) {
+                        const textarea = document.getElementById(`note-${activeVoiceTextareaId}`);
+                        textarea.value = (textarea.value + ' ' + transcript).trim();
+                        updateNote(activeVoiceTextareaId, textarea.value);
+                    }
+                };
+                recognition.onend = () => {
+                    document.querySelectorAll('.voice-indicator').forEach(el => el.classList.remove('recording'));
+                };
+            }
+        }
+
+        function startVoice(qId) {
+            if (!recognition) {
+                showToast("Web Speech API not supported in this browser.", "danger");
+                return;
+            }
+            activeVoiceTextareaId = qId;
+            const ind = document.getElementById(`indicator-${qId}`);
+            ind.classList.add('recording');
+            recognition.start();
+        }
+
+        function saveEvaluation(e) {
+            e.preventDefault();
+            
+            // Quick check
+            if (!appState.currentForm.metadata.counsellor) {
+                showToast("Counsellor name is required!", "danger");
+                return;
+            }
+
+            const record = {
+                id: 'eval_' + Date.now(),
+                metadata: { ...appState.currentForm.metadata },
+                answers: { ...appState.currentForm.answers },
+                notes: { ...appState.currentForm.notes },
+                score: appState.currentForm.score,
+                timestamp: Date.now()
+            };
+
+            appState.evaluations.push(record);
+            localStorage.setItem('kanan_evaluations', JSON.stringify(appState.evaluations));
+            showToast("Evaluation Saved Successfully!");
+            renderDashboard();
+            resetForm();
+        }
+
+        function resetForm() {
+            appState.currentForm = { metadata: {}, answers: {}, notes: {}, score: 0 };
+            document.getElementById('evaluation-form').reset();
+            document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll('.toc-score').forEach(el => el.innerText = '-');
+            calculateLiveScore();
+        }
+
+        function renderDashboard() {
+            const total = appState.evaluations.length;
+            document.getElementById('metric-total-evals').innerText = total;
+
+            let sum = 0;
+            let outstanding = 0;
+            appState.evaluations.forEach(ev => {
+                sum += ev.score;
+                if (ev.score >= 45) outstanding++;
+            });
+
+            document.getElementById('metric-avg-score').innerText = total > 0 ? `${(sum / total).toFixed(1)} / 50` : "0.0 / 50";
+            document.getElementById('metric-outstanding-pct').innerText = total > 0 ? `${Math.round((outstanding / total) * 100)}%` : "0%";
 
             renderCharts();
-            renderRecentEvaluations();
+            renderRecentLogs();
         }
 
         function renderCharts() {
-            // Destroy existing charts to prevent memory leak & visual bugs
             if (performanceChartInstance) performanceChartInstance.destroy();
             if (branchChartInstance) branchChartInstance.destroy();
 
             const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
             const labelColor = isDark ? '#94A3B8' : '#6C757D';
-            const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)';
 
-            // Metric lists for charts
-            let levels = { "Outstanding": 0, "Excellent": 0, "Good": 0, "Needs Improvement": 0, "Critical Action Required": 0 };
+            let counts = { "Outstanding": 0, "Excellent": 0, "Good": 0, "Needs Improvement": 0, "Critical": 0 };
             let branches = {};
 
             appState.evaluations.forEach(ev => {
                 const lvl = getScoreLevel(ev.score).text;
-                levels[lvl] = (levels[lvl] || 0) + 1;
-                
-                const br = ev.metadata.branch;
+                if (lvl.includes("Critical")) counts["Critical"]++;
+                else counts[lvl]++;
+
+                const br = ev.metadata.branch || 'Unknown';
                 if (!branches[br]) branches[br] = { sum: 0, count: 0 };
                 branches[br].sum += ev.score;
                 branches[br].count++;
             });
 
-            // 1. Performance Chart
             const ctx1 = document.getElementById('performanceChart').getContext('2d');
             performanceChartInstance = new Chart(ctx1, {
                 type: 'doughnut',
                 data: {
-                    labels: Object.keys(levels),
+                    labels: Object.keys(counts),
                     datasets: [{
-                        data: Object.values(levels),
-                        backgroundColor: ['#00C853', '#2979FF', '#FFC107', '#FF6B00', '#FF1744'],
-                        borderWidth: isDark ? 2 : 1,
-                        borderColor: isDark ? '#161626' : '#FFFFFF'
+                        data: Object.values(counts),
+                        backgroundColor: ['#00C853', '#2979FF', '#FFC107', '#FF6B00', '#FF1744']
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: { color: labelColor }
-                        }
+                        legend: { position: 'bottom', labels: { color: labelColor } }
                     }
                 }
             });
 
-            // 2. Branch Performance Chart
             const branchLabels = Object.keys(branches);
-            const branchAvgScores = branchLabels.map(br => (branches[br].sum / branches[br].count).toFixed(1));
+            const branchAvg = branchLabels.map(b => (branches[b].sum / branches[b].count).toFixed(1));
 
             const ctx2 = document.getElementById('branchChart').getContext('2d');
             branchChartInstance = new Chart(ctx2, {
                 type: 'bar',
                 data: {
                     labels: branchLabels,
-                    datasets: [{
-                        label: 'Average Score',
-                        data: branchAvgScores,
-                        backgroundColor: '#FF6B00',
-                        borderRadius: 6
-                    }]
+                    datasets: [{ label: 'Avg Score', data: branchAvg, backgroundColor: '#FF6B00' }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false }
-                    },
+                    plugins: { legend: { display: false } },
                     scales: {
-                        y: {
-                            min: 0,
-                            max: 50,
-                            grid: { color: gridColor },
-                            ticks: { color: labelColor }
-                        },
-                        x: {
-                            grid: { display: false },
-                            ticks: { color: labelColor }
-                        }
+                        y: { min: 0, max: 50, ticks: { color: labelColor } },
+                        x: { ticks: { color: labelColor } }
                     }
                 }
             });
         }
 
-        function renderRecentEvaluations() {
-            const body = document.getElementById('recent-evaluations-body');
-            body.innerHTML = '';
-
-            // Sort evaluations by date/timestamp desc, slice first 5
-            const list = [...appState.evaluations].sort((a,b) => b.timestamp - a.timestamp).slice(0, 5);
-
-            if (list.length === 0) {
-                body.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-secondary);">No evaluations found. Click 'New Evaluation' to begin.</td></tr>`;
-                return;
-            }
-
-            list.forEach(ev => {
-                const lvlInfo = getScoreLevel(ev.score);
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td style="font-weight: 600;">${ev.metadata.counsellor}</td>
-                    <td>${ev.metadata.officer}</td>
-                    <td>${ev.metadata.date}</td>
-                    <td>${ev.metadata.branch}</td>
-                    <td style="font-weight: 600; color: var(--primary);">${ev.score} / 50</td>
-                    <td><span class="badge ${lvlInfo.color}">${lvlInfo.text}</span></td>
-                    <td>
-                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="viewEvaluationDetails('${ev.id}')">
-                            <i class="fa-solid fa-eye"></i> View
-                        </button>
-                    </td>
-                `;
-                body.appendChild(tr);
-            });
-        }
-
-        // Start Evaluation Form
-        function startNewEvaluation() {
-            appState.currentForm = {
-                metadata: {
-                    officer: appState.settings.defaultOfficer || '',
-                    date: new Date().toISOString().split('T')[0],
-                    timeIn: new Date().toLocaleTimeString('en-US', {hour12:false}).slice(0,5),
-                    timeOut: '',
-                    branch: appState.settings.branches[0] || 'Vadodara',
-                    country: appState.settings.countries[0] || 'Canada',
-                    product: ''
-                },
-                answers: {},
-                notes: {},
-                score: 0,
-                maxScore: 50,
-                completed: false
-            };
-            appState.currentFormSectionIdx = 0;
-            switchScreen('evaluation');
-            renderFormWizardNav();
-            renderFormSection();
-        }
-
-        // Render Wizard Left Sidebar Nav
-        function renderFormWizardNav() {
-            const nav = document.getElementById('form-sections-nav');
-            nav.innerHTML = '';
-
-            FORM_SECTIONS.forEach((sect, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `form-nav-btn ${idx === appState.currentFormSectionIdx ? 'active' : ''}`;
-                btn.onclick = () => jumpToFormSection(idx);
-
-                // calculate section subtotal
-                let scoreText = '';
-                if (!sect.nonScored && sect.id > 0) {
-                    const subtotal = calculateSectionSubtotal(sect.id);
-                    scoreText = `<span class="form-nav-score">${subtotal}/${sect.maxMarks}</span>`;
-                }
-
-                btn.innerHTML = `
-                    <span>${sect.name}</span>
-                    ${scoreText}
-                `;
-                nav.appendChild(btn);
-            });
-        }
-
-        function calculateSectionSubtotal(sectionId) {
-            const sect = FORM_SECTIONS.find(s => s.id === sectionId);
-            if (!sect || sect.nonScored || !sect.questions) return 0;
-            
-            let sum = 0;
-            sect.questions.forEach(q => {
-                const answerVal = appState.currentForm.answers[q.id];
-                if (answerVal !== undefined) {
-                    sum += Number(answerVal);
-                }
-            });
-            return sum;
-        }
-
-        function renderFormSection() {
-            const container = document.getElementById('form-section-container');
-            container.innerHTML = '';
-
-            const sect = FORM_SECTIONS[appState.currentFormSectionIdx];
-            if (!sect) return;
-
-            // Update Left sidebar highlight
-            document.querySelectorAll('.form-nav-btn').forEach((btn, idx) => {
-                if (idx === appState.currentFormSectionIdx) btn.classList.add('active');
-                else btn.classList.remove('active');
-            });
-
-            // Section Header
-            const header = document.createElement('div');
-            header.className = 'section-header';
-            header.innerHTML = `
-                <h3 class="section-title">Section ${sect.id}: ${sect.name}</h3>
-                ${sect.maxMarks > 0 ? `<span class="section-marks">Max Marks: ${sect.maxMarks}</span>` : ''}
-            `;
-            container.appendChild(header);
-
-            // Render FIELDS (e.g. Session details Section 0)
-            if (sect.fields && sect.id === 0) {
-                const rowGrid = document.createElement('div');
-                rowGrid.className = 'form-group-row';
-                
-                sect.fields.forEach(f => {
-                    const group = document.createElement('div');
-                    group.className = 'form-group';
-                    
-                    let inputHtml = '';
-                    const val = appState.currentForm.metadata[f.id] || '';
-
-                    if (f.type === 'select') {
-                        const opts = appState.settings[f.optionsKey] || [];
-                        inputHtml = `
-                            <select class="form-control" id="field-${f.id}" required onchange="updateMetadataField('${f.id}', this.value)">
-                                ${opts.map(o => `<option value="${o}" ${o === val ? 'selected' : ''}>${o}</option>`).join('')}
-                            </select>
-                        `;
-                    } else {
-                        inputHtml = `<input type="${f.type}" class="form-control" id="field-${f.id}" value="${val}" required oninput="updateMetadataField('${f.id}', this.value)">`;
-                    }
-
-                    group.innerHTML = `
-                        <label for="field-${f.id}">${f.label}</label>
-                        ${inputHtml}
-                    `;
-                    rowGrid.appendChild(group);
-                });
-                container.appendChild(rowGrid);
-            } 
-            // Render QUESTIONS (Sections 1-11)
-            else if (sect.questions) {
-                sect.questions.forEach(q => {
-                    const card = document.createElement('div');
-                    card.className = 'question-card';
-
-                    const currentAnswer = appState.currentForm.answers[q.id];
-
-                    card.innerHTML = `
-                        <div class="question-title">
-                            <span>${q.text}</span>
-                            <span class="question-marks-sub">[${q.max} Marks]</span>
-                        </div>
-                        <div class="options-list">
-                            ${q.options.map((opt, optIdx) => {
-                                const isSelected = currentAnswer !== undefined && currentAnswer === opt.marks;
-                                return `
-                                    <div class="option-item ${isSelected ? 'selected' : ''}" onclick="selectQuestionOption('${q.id}', ${opt.marks}, ${optIdx}, this)">
-                                        <input type="radio" name="${q.id}" id="opt-${q.id}-${optIdx}" value="${opt.marks}" ${isSelected ? 'checked' : ''}>
-                                        <span class="option-label" for="opt-${q.id}-${optIdx}">${opt.text}</span>
-                                        <span class="option-marks-badge">${opt.marks} Marks</span>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-                        
-                        <!-- Observation Note & Voice Transcription -->
-                        <div class="voice-notes-container">
-                            <label style="font-size: 0.8rem; font-weight:600; display:block; margin-bottom: 8px;">Evaluator Observations / Voice Notes</label>
-                            <div class="voice-controls">
-                                <button type="button" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="startVoiceInput('${q.id}')">
-                                    <i class="fa-solid fa-microphone"></i> Dictate Notes
-                                </button>
-                                <div class="voice-indicator" id="indicator-${q.id}"></div>
-                            </div>
-                            <textarea class="form-control" id="note-${q.id}" rows="2" placeholder="Dictate or type observations here..." oninput="updateQuestionNote('${q.id}', this.value)">${appState.currentForm.notes[q.id] || ''}</textarea>
-                        </div>
-                    `;
-                    container.appendChild(card);
-                });
-            }
-            // Render OVERALL EVALUATION (Section 12)
-            else if (sect.fields && sect.id === 12) {
-                sect.fields.forEach(f => {
-                    const group = document.createElement('div');
-                    group.className = 'form-group';
-
-                    let inputHtml = '';
-                    if (f.type === 'rating') {
-                        const val = appState.currentForm.answers[f.id] || 3;
-                        inputHtml = `
-                            <select class="form-control" id="field-${f.id}" onchange="updateAnswerDirect('${f.id}', this.value)">
-                                <option value="1" ${val == 1 ? 'selected' : ''}>1 — Poor</option>
-                                <option value="2" ${val == 2 ? 'selected' : ''}>2 — Below Average</option>
-                                <option value="3" ${val == 3 ? 'selected' : ''}>3 — Average</option>
-                                <option value="4" ${val == 4 ? 'selected' : ''}>4 — Good</option>
-                                <option value="5" ${val == 5 ? 'selected' : ''}>5 — Excellent</option>
-                            </select>
-                        `;
-                    } else if (f.type === 'hrconcern') {
-                        const val = appState.currentForm.answers[f.id] || 'No';
-                        inputHtml = `
-                            <select class="form-control" id="field-${f.id}" onchange="updateAnswerDirect('${f.id}', this.value)">
-                                <option value="No" ${val === 'No' ? 'selected' : ''}>No</option>
-                                <option value="Yes" ${val === 'Yes' ? 'selected' : ''}>Yes (Requires management/HR follow-up)</option>
-                            </select>
-                        `;
-                    } else if (f.type === 'textarea') {
-                        const val = appState.currentForm.answers[f.id] || '';
-                        inputHtml = `
-                            <textarea class="form-control" id="field-${f.id}" rows="4" placeholder="Mention key improvements and training actions needed..." oninput="updateAnswerDirect('${f.id}', this.value)">${val}</textarea>
-                        `;
-                    }
-
-                    group.innerHTML = `
-                        <label for="field-${f.id}">${f.label}</label>
-                        ${inputHtml}
-                    `;
-                    container.appendChild(group);
-                });
-            }
-
-            // Handle Nav Button displays
-            document.getElementById('btn-prev-section').style.display = appState.currentFormSectionIdx === 0 ? 'none' : 'inline-flex';
-            
-            if (appState.currentFormSectionIdx === FORM_SECTIONS.length - 1) {
-                document.getElementById('btn-next-section').style.display = 'none';
-                document.getElementById('btn-submit-form').style.display = 'inline-flex';
-            } else {
-                document.getElementById('btn-next-section').style.display = 'inline-flex';
-                document.getElementById('btn-submit-form').style.display = 'none';
-            }
-
-            updateLiveAssistant();
-            updateLiveProgress();
-        }
-
-        // Live Wizard Navigation
-        function navigateFormSection(dir) {
-            const nextIdx = appState.currentFormSectionIdx + dir;
-            if (nextIdx >= 0 && nextIdx < FORM_SECTIONS.length) {
-                // Validate Section 0 session details before moving forward
-                if (appState.currentFormSectionIdx === 0 && dir > 0) {
-                    if (!validateSection0()) {
-                        showToast("Please fill out all required Session Details.", "error");
-                        return;
-                    }
-                }
-                appState.currentFormSectionIdx = nextIdx;
-                renderFormSection();
-                renderFormWizardNav();
-            }
-        }
-
-        // Jump to Section
-        function jumpToFormSection(idx) {
-            if (appState.currentFormSectionIdx === 0 && idx > 0) {
-                if (!validateSection0()) {
-                    showToast("Please fill out all required Session Details first.", "error");
-                    return;
-                }
-            }
-            appState.currentFormSectionIdx = idx;
-            renderFormSection();
-            renderFormWizardNav();
-        }
-
-        function validateSection0() {
-            const meta = appState.currentForm.metadata;
-            return meta.officer && meta.counsellor && meta.date && meta.timeIn && meta.branch && meta.country && meta.product;
-        }
-
-        // Live Question Interactions
-        function selectQuestionOption(questionId, scoreValue, optIdx, element) {
-            // Update Selected Element UI
-            const parent = element.parentElement;
-            parent.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
-            element.classList.add('selected');
-            
-            // Set input checked
-            const radio = element.querySelector('input[type="radio"]');
-            if (radio) radio.checked = true;
-
-            // Set state
-            appState.currentForm.answers[questionId] = scoreValue;
-
-            calculateLiveScore();
-            updateLiveProgress();
-            updateLiveAssistant();
-            renderFormWizardNav();
-        }
-
-        function updateQuestionNote(questionId, value) {
-            appState.currentForm.notes[questionId] = value;
-        }
-
-        function updateMetadataField(fieldId, value) {
-            appState.currentForm.metadata[fieldId] = value;
-        }
-
-        function updateAnswerDirect(fieldId, value) {
-            appState.currentForm.answers[fieldId] = value;
-        }
-
-        // Live Scoring and Progress
-        function calculateLiveScore() {
-            let sum = 0;
-            // Iterate all questions in sections 1 to 11
-            FORM_SECTIONS.forEach(sect => {
-                if (sect.questions) {
-                    sect.questions.forEach(q => {
-                        const ans = appState.currentForm.answers[q.id];
-                        if (ans !== undefined) {
-                            sum += Number(ans);
-                        }
-                    });
-                }
-            });
-            appState.currentForm.score = sum;
-            
-            const liveScore = document.getElementById('current-live-score');
-            if (liveScore) liveScore.innerText = `${sum.toFixed(1)} / 50`;
-
-            const lvl = getScoreLevel(sum);
-            const levelEl = document.getElementById('live-performance-level');
-            if (levelEl) {
-                levelEl.innerText = lvl.text;
-                levelEl.style.color = `var(--${lvl.color.replace('badge-', '')})`;
-            }
-        }
-
-        function updateLiveProgress() {
-            // Total questions to answer (29 graded + Session Details Section 0 + Section 12)
-            const totalQuestions = 29; 
-            let answered = 0;
-
-            FORM_SECTIONS.forEach(sect => {
-                if (sect.questions) {
-                    sect.questions.forEach(q => {
-                        if (appState.currentForm.answers[q.id] !== undefined) answered++;
-                    });
-                }
-            });
-
-            // Count Section 0 as done if validated
-            if (validateSection0()) answered++;
-
-            const pct = Math.round((answered / (totalQuestions + 1)) * 100);
-            
-            const progressBar = document.getElementById('form-progress-bar');
-            if (progressBar) progressBar.style.width = `${pct}%`;
-
-            const progressText = document.getElementById('progress-percentage');
-            if (progressText) progressText.innerText = `${pct}%`;
-        }
-
-        // Speech Input (Web Speech API)
-        function initSpeechRecognition() {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (SpeechRecognition) {
-                recognition = new SpeechRecognition();
-                recognition.continuous = false;
-                recognition.interimResults = false;
-                recognition.lang = 'en-US';
-
-                recognition.onresult = (event) => {
-                    const transcript = event.results[0][0].transcript;
-                    if (activeVoiceTextareaId) {
-                        const txtArea = document.getElementById(`note-${activeVoiceTextareaId}`);
-                        if (txtArea) {
-                            txtArea.value = (txtArea.value + ' ' + transcript).trim();
-                            updateQuestionNote(activeVoiceTextareaId, txtArea.value);
-                            showToast("Speech transcribed!");
-                        }
-                    }
-                };
-
-                recognition.onerror = (event) => {
-                    console.error("Speech Recognition Error", event.error);
-                    showToast("Voice transcription failed or permission denied.", "error");
-                    stopVoiceIndicator();
-                };
-
-                recognition.onend = () => {
-                    stopVoiceIndicator();
-                };
-            }
-        }
-
-        function startVoiceInput(questionId) {
-            if (!recognition) {
-                showToast("Speech recognition is not supported in this browser.", "error");
-                return;
-            }
-
-            if (activeVoiceTextareaId) {
-                recognition.stop();
-                if (activeVoiceTextareaId === questionId) {
-                    activeVoiceTextareaId = null;
-                    return;
-                }
-            }
-
-            activeVoiceTextareaId = questionId;
-            const indicator = document.getElementById(`indicator-${questionId}`);
-            if (indicator) indicator.classList.add('recording');
-            
-            try {
-                recognition.start();
-                showToast("Listening... speak now.");
-            } catch(e) {
-                console.error(e);
-            }
-        }
-
-        function stopVoiceIndicator() {
-            document.querySelectorAll('.voice-indicator').forEach(el => el.classList.remove('recording'));
-        }
-
-        // Live AI Suggestions Assistant
-        function updateLiveAssistant() {
-            const content = document.getElementById('assistant-body-content');
-            const sect = FORM_SECTIONS[appState.currentFormSectionIdx];
-            if (!sect) return;
-
-            let html = '';
-
-            // Smart contextual tips
-            if (sect.id === 0) {
-                html = `
-                    <div class="tip-box">
-                        <strong>Session Guidelines:</strong> Verify that the Vigilance Officer name, Branch location, and Counsellor Name are exactly matching company records.
-                    </div>
-                `;
-            } else if (sect.id === 1) {
-                html = `
-                    <div class="tip-box">
-                        <strong>Reception standard:</strong> The first impressions are critical. Verify if a gentle greeting was given. 
-                    </div>
-                    <div class="tip-box">
-                        <strong>Quality check:</strong> Beverage must be offered to the client, irrespective of intake preference.
-                    </div>
-                `;
-            } else if (sect.id === 5) {
-                html = `
-                    <div class="tip-box">
-                        <strong>Special logic notice:</strong> If the student is checking for admission without band (e.g. Non-Band enquiry), check the <em>Not Applicable — Non-Band Enquiry</em> option for Q10 and Q11 to preserve full marks.
-                    </div>
-                `;
-            } else {
-                html = `
-                    <div class="tip-box">
-                        <strong>Section Tips:</strong> Evaluate objective adherence. You can use the Voice Notes dictation to record context quickly.
-                    </div>
-                `;
-            }
-
-            // Quality checks
-            let incompleteQs = [];
-            if (sect.questions) {
-                sect.questions.forEach(q => {
-                    if (appState.currentForm.answers[q.id] === undefined) {
-                        incompleteQs.push(q.text.split('.')[0]); // e.g. "Q1"
-                    }
-                });
-            }
-
-            if (incompleteQs.length > 0) {
-                html += `
-                    <div class="alert-box">
-                        <i class="fa-solid fa-warning"></i>
-                        <strong>Unanswered questions:</strong> ${incompleteQs.join(', ')} need attention.
-                    </div>
-                `;
-            } else if (sect.questions) {
-                html += `
-                    <div class="tip-box" style="background-color: rgba(0, 200, 83, 0.04); border-left-color: var(--success);">
-                        <i class="fa-solid fa-check-circle" style="color: var(--success);"></i> All questions answered in this section!
-                    </div>
-                `;
-            }
-
-            // Real-time API Integration for AI Tips
-            if (appState.settings.apiKey && appState.evaluations.length > 0) {
-                html += `
-                    <button class="btn btn-secondary" style="font-size: 0.8rem; width: 100%;" onclick="getAILiveTips('${sect.name}')">
-                        <i class="fa-solid fa-brain"></i> Ask AI for tips
-                    </button>
-                `;
-            }
-
-            content.innerHTML = html;
-        }
-
-        async function getAILiveTips(sectionName) {
-            const apiKey = appState.settings.apiKey;
-            if (!apiKey) return;
-
-            const contentEl = document.getElementById('assistant-body-content');
-            const originalHtml = contentEl.innerHTML;
-            contentEl.innerHTML = `<div class="tip-box"><i class="fa-solid fa-spinner fa-spin"></i> Getting AI Tips...</div>`;
-
-            const prompt = `Provide 3 actionable Vigilance/Evaluator checklist tips for the Kanan.co evaluation section: "${sectionName}". Keep it concise and professional.`;
-
-            try {
-                const response = await fetch('https://api.openai.com/v1/chat/completions', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${apiKey}`
-                    },
-                    body: JSON.stringify({
-                        model: "gpt-4o-mini",
-                        messages: [{ role: "user", content: prompt }],
-                        temperature: 0.7
-                    })
-                });
-
-                if (!response.ok) throw new Error("API call failed");
-
-                const result = await response.json();
-                const aiText = result.choices[0].message.content;
-
-                contentEl.innerHTML = `
-                    <div class="tip-box" style="border-left-color: #2979FF;">
-                        <strong>AI Tips for ${sectionName}:</strong><br>
-                        ${aiText.replace(/\n/g, '<br>')}
-                    </div>
-                    <button class="btn btn-secondary" style="font-size: 0.75rem; width: 100%;" onclick="renderFormSection()">
-                        <i class="fa-solid fa-arrow-left"></i> Reset tips
-                    </button>
-                `;
-
-            } catch (err) {
-                console.error(err);
-                showToast("Failed to fetch tips from OpenAI", "error");
-                contentEl.innerHTML = originalHtml;
-            }
-        }
-
-        // Save Evaluation Form
-        function saveEvaluation(e) {
-            e.preventDefault();
-
-            // Validate all sections before saving
-            let missingSections = [];
-            FORM_SECTIONS.forEach(sect => {
-                if (sect.questions) {
-                    sect.questions.forEach(q => {
-                        if (appState.currentForm.answers[q.id] === undefined) {
-                            if (!missingSections.includes(sect.name)) {
-                                missingSections.push(sect.name);
-                            }
-                        }
-                    });
-                }
-            });
-
-            if (missingSections.length > 0) {
-                showToast(`Form incomplete! Missing questions in: ${missingSections.join(', ')}`, "error");
-                return;
-            }
-
-            // Final score level
-            const lvl = getScoreLevel(appState.currentForm.score).text;
-
-            const finalEvaluation = {
-                id: 'eval_' + Date.now(),
-                metadata: appState.currentForm.metadata,
-                answers: appState.currentForm.answers,
-                notes: appState.currentForm.notes,
-                score: appState.currentForm.score,
-                maxScore: appState.currentForm.maxScore,
-                level: lvl,
-                timestamp: Date.now()
-            };
-
-            appState.evaluations.push(finalEvaluation);
-            localStorage.setItem('kanan_evaluations', JSON.stringify(appState.evaluations));
-
-            showToast("Evaluation form saved successfully!");
-            switchScreen('dashboard');
-        }
-
-        // Render History List
-        function renderHistory() {
+        function renderRecentLogs() {
             const tbody = document.getElementById('history-table-body');
             tbody.innerHTML = '';
 
             const list = [...appState.evaluations].sort((a,b) => b.timestamp - a.timestamp);
 
             if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-secondary);">No historical records found.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-secondary);">No evaluation records.</td></tr>`;
                 return;
             }
 
             list.forEach(ev => {
-                const lvlInfo = getScoreLevel(ev.score);
+                const lvl = getScoreLevel(ev.score);
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td style="font-weight: 600;">${ev.metadata.counsellor}</td>
+                    <td style="font-weight:600;">${ev.metadata.counsellor}</td>
                     <td>${ev.metadata.officer}</td>
                     <td>${ev.metadata.date}</td>
                     <td>${ev.metadata.branch}</td>
-                    <td>${ev.metadata.product || 'N/A'}</td>
-                    <td style="font-weight: 600; color: var(--primary);">${ev.score} / 50</td>
-                    <td><span class="badge ${lvlInfo.color}">${lvlInfo.text}</span></td>
+                    <td style="font-weight:600; color:var(--primary);">${ev.score} / 50</td>
+                    <td><span class="badge ${lvl.color}">${lvl.text}</span></td>
                     <td>
-                        <div style="display: flex; gap: 6px;">
-                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="viewEvaluationDetails('${ev.id}')">
-                                <i class="fa-solid fa-eye"></i> View
-                            </button>
-                            <button class="btn btn-danger" style="padding: 6px 12px; font-size: 0.8rem;" onclick="deleteEvaluation('${ev.id}')">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
+                        <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.75rem;" onclick="viewRecord('${ev.id}')">View</button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -2542,396 +1679,133 @@
         }
 
         function filterHistory() {
-            const query = document.getElementById('history-search').value.toLowerCase().trim();
-            const filtered = appState.evaluations.filter(ev => 
-                ev.metadata.counsellor.toLowerCase().includes(query) ||
-                ev.metadata.officer.toLowerCase().includes(query) ||
-                ev.metadata.branch.toLowerCase().includes(query) ||
-                (ev.metadata.product && ev.metadata.product.toLowerCase().includes(query))
+            const q = document.getElementById('history-search').value.toLowerCase().trim();
+            const list = appState.evaluations.filter(ev => 
+                ev.metadata.counsellor.toLowerCase().includes(q) ||
+                ev.metadata.branch.toLowerCase().includes(q)
             );
-
             const tbody = document.getElementById('history-table-body');
             tbody.innerHTML = '';
 
-            filtered.forEach(ev => {
-                const lvlInfo = getScoreLevel(ev.score);
+            list.forEach(ev => {
+                const lvl = getScoreLevel(ev.score);
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td style="font-weight: 600;">${ev.metadata.counsellor}</td>
+                    <td style="font-weight:600;">${ev.metadata.counsellor}</td>
                     <td>${ev.metadata.officer}</td>
                     <td>${ev.metadata.date}</td>
                     <td>${ev.metadata.branch}</td>
-                    <td>${ev.metadata.product || 'N/A'}</td>
-                    <td style="font-weight: 600; color: var(--primary);">${ev.score} / 50</td>
-                    <td><span class="badge ${lvlInfo.color}">${lvlInfo.text}</span></td>
+                    <td style="font-weight:600; color:var(--primary);">${ev.score} / 50</td>
+                    <td><span class="badge ${lvl.color}">${lvl.text}</span></td>
                     <td>
-                        <div style="display: flex; gap: 6px;">
-                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="viewEvaluationDetails('${ev.id}')">
-                                <i class="fa-solid fa-eye"></i> View
-                            </button>
-                            <button class="btn btn-danger" style="padding: 6px 12px; font-size: 0.8rem;" onclick="deleteEvaluation('${ev.id}')">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </div>
+                        <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.75rem;" onclick="viewRecord('${ev.id}')">View</button>
                     </td>
                 `;
                 tbody.appendChild(tr);
             });
         }
 
-        function deleteEvaluation(evalId) {
-            if (confirm("Are you sure you want to delete this evaluation report?")) {
-                appState.evaluations = appState.evaluations.filter(e => e.id !== evalId);
-                localStorage.setItem('kanan_evaluations', JSON.stringify(appState.evaluations));
-                showToast("Evaluation deleted");
-                renderHistory();
-            }
-        }
-
-        // View Detail & PDF Report
-        function viewEvaluationDetails(evalId) {
-            const ev = appState.evaluations.find(e => e.id === evalId);
+        function viewRecord(id) {
+            const ev = appState.evaluations.find(e => e.id === id);
             if (!ev) return;
 
-            const lvlInfo = getScoreLevel(ev.score);
-            const overlay = document.getElementById('detail-modal');
+            const lvl = getScoreLevel(ev.score);
             const container = document.getElementById('modal-content-area');
-
             container.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; border-bottom: 2px solid var(--primary); padding-bottom: 16px;">
-                    <div>
-                        <h2>Counsellor Performance Evaluation Report</h2>
-                        <p style="color: var(--text-secondary); margin-top: 4px;">Kanan.co Quality Assurance System</p>
-                    </div>
-                    <div style="text-align: right;">
-                        <span class="badge ${lvlInfo.color}" style="font-size: 1rem; padding: 6px 14px;">${lvlInfo.text}</span>
-                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-top: 8px;">Score: ${ev.score} / 50</div>
-                    </div>
+                <div style="border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 20px;">
+                    <h2>Evaluation Report</h2>
+                    <p style="color:var(--text-secondary); font-size:0.9rem;">Counsellor: ${ev.metadata.counsellor} | Branch: ${ev.metadata.branch}</p>
                 </div>
-
-                <div class="report-grid">
-                    <div>
-                        <h4 style="margin-bottom: 12px; color: var(--secondary-light); border-bottom: 1px solid var(--border); padding-bottom: 4px;">Session Metadata</h4>
-                        <table style="width:100%; border:none;">
-                            <tr style="background:none;"><td style="font-weight:600; padding:6px 0;">Counsellor Name:</td><td>${ev.metadata.counsellor}</td></tr>
-                            <tr style="background:none;"><td style="font-weight:600; padding:6px 0;">Vigilance Officer:</td><td>${ev.metadata.officer}</td></tr>
-                            <tr style="background:none;"><td style="font-weight:600; padding:6px 0;">Date / Time:</td><td>${ev.metadata.date} (${ev.metadata.timeIn} - ${ev.metadata.timeOut || 'N/A'})</td></tr>
-                            <tr style="background:none;"><td style="font-weight:600; padding:6px 0;">Branch:</td><td>${ev.metadata.branch}</td></tr>
-                            <tr style="background:none;"><td style="font-weight:600; padding:6px 0;">Product:</td><td>${ev.metadata.product}</td></tr>
-                        </table>
-                    </div>
-                    <div>
-                        <h4 style="margin-bottom: 12px; color: var(--secondary-light); border-bottom: 1px solid var(--border); padding-bottom: 4px;">Overall Score Breakdown</h4>
-                        <div id="ai-prediction-box" class="tip-box" style="margin-top: 0; background-color: rgba(41, 121, 255, 0.05); border-left-color: var(--info);">
-                            <strong>AI Sentiment & Performance Summary:</strong><br>
-                            <span id="ai-loading-text"><i class="fa-solid fa-spinner fa-spin"></i> Generating AI report...</span>
-                        </div>
-                    </div>
+                <div style="margin-bottom: 20px;">
+                    <strong>Total Score: ${ev.score} / 50 (${lvl.text})</strong>
                 </div>
-
-                <div style="margin-bottom: 24px;">
-                    <h4 style="margin-bottom: 12px;">Evaluation Breakdown</h4>
-                    <div style="max-height: 250px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;">
-                        <table style="width:100%;">
-                            <thead>
-                                <tr>
-                                    <th>Section</th>
-                                    <th>Question Details</th>
-                                    <th>Marks Given</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${FORM_SECTIONS.filter(s => s.questions).map(s => {
-                                    return s.questions.map(q => {
-                                        const noteVal = ev.notes[q.id] ? `<br><small style="color:var(--text-secondary);"><b>Note:</b> ${ev.notes[q.id]}</small>` : '';
-                                        return `
-                                            <tr>
-                                                <td style="font-size:0.8rem; font-weight:600;">${s.name}</td>
-                                                <td>${q.text} ${noteVal}</td>
-                                                <td style="font-weight:600; color:var(--primary);">${ev.answers[q.id] !== undefined ? ev.answers[q.id] : 'N/A'} / ${q.max}</td>
-                                            </tr>
-                                        `;
-                                    }).join('');
-                                }).join('')}
-                            </tbody>
-                        </table>
-                    </div>
+                <div style="max-height: 300px; overflow-y:auto; border: 1px solid var(--border); border-radius: 8px;">
+                    <table style="width:100%;">
+                        <thead>
+                            <tr>
+                                <th>Section / Question</th>
+                                <th>Marks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${FORM_SECTIONS.filter(s => s.questions).map(s => `
+                                <tr><td colspan="2" style="font-weight:600; background:rgba(0,0,0,0.02);">${s.name}</td></tr>
+                                ${s.questions.map(q => `
+                                    <tr>
+                                        <td style="padding-left:24px;">${q.text}</td>
+                                        <td>${ev.answers[q.id] !== undefined ? ev.answers[q.id] : '-'} / ${q.max}</td>
+                                    </tr>
+                                `).join('')}
+                            `).join('')}
+                        </tbody>
+                    </table>
                 </div>
-
-                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px;">
-                    <button class="btn btn-secondary" onclick="exportSinglePDF('${ev.id}')">
-                        <i class="fa-solid fa-file-pdf"></i> Download PDF
-                    </button>
-                    <button class="btn btn-primary" onclick="closeModal()">Close</button>
+                <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:20px;">
+                    <button class="btn btn-secondary" onclick="exportSinglePDF('${ev.id}')">Download PDF</button>
+                    <button class="btn btn-primary" onclick="closeDetailModal()">Close</button>
                 </div>
             `;
-
-            overlay.classList.add('active');
-
-            // Generate AI analysis on the fly
-            generateAIReport(ev);
+            document.getElementById('detail-modal').classList.add('active');
         }
 
-        async function generateAIReport(ev) {
-            const container = document.getElementById('ai-prediction-box');
-            if (!container) return;
-
-            const apiKey = appState.settings.apiKey;
-            
-            // Standard fallback if API key is not configured
-            if (!apiKey) {
-                setTimeout(() => {
-                    container.innerHTML = `
-                        <strong>AI Summary (Offline Fallback):</strong><br>
-                        Counsellor ${ev.metadata.counsellor} scored ${ev.score}/50 (${getScoreLevel(ev.score).text}). 
-                        The evaluation shows solid adherence to procedural standards in branch ${ev.metadata.branch}.
-                        <br><em>Configure an OpenAI API Key in settings to enable full GPT-powered sentiment & gap analysis.</em>
-                    `;
-                }, 800);
-                return;
-            }
-
-            // Prompt for GPT-4o-mini
-            const notesContent = Object.entries(ev.notes).map(([q, note]) => `${q}: ${note}`).join('\n');
-            const prompt = `
-                Perform a brief performance quality evaluation of a student visa counselor based on these metrics:
-                Counsellor: ${ev.metadata.counsellor}
-                Total Score: ${ev.score} / 50 (${ev.level})
-                Product: ${ev.metadata.product}
-                Observations:
-                ${notesContent || "No observation notes recorded."}
-                
-                Provide a summary:
-                1. Strengths
-                2. Improvement/Training recommendations
-                Keep the response concise (max 100 words).
-            `;
-
-            try {
-                const response = await fetch('https://api.openai.com/v1/chat/completions', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${apiKey}`
-                    },
-                    body: JSON.stringify({
-                        model: "gpt-4o-mini",
-                        messages: [{ role: "user", content: prompt }],
-                        temperature: 0.5
-                    })
-                });
-
-                if (!response.ok) throw new Error("API call error");
-
-                const result = await response.json();
-                container.innerHTML = `
-                    <strong>AI Analysis Report:</strong><br>
-                    ${result.choices[0].message.content.replace(/\n/g, '<br>')}
-                `;
-
-            } catch(e) {
-                console.error(e);
-                container.innerHTML = `
-                    <strong>AI Summary (API Error):</strong><br>
-                    Counsellor ${ev.metadata.counsellor} scored ${ev.score}/50. Recommended to focus on K-Apply systems and CRM updates.
-                `;
-            }
-        }
-
-        function closeModal() {
-            document.getElementById('detail-modal').classList.remove('active');
-        }
-
-        // PDF Exporter
-        function exportSinglePDF(evalId) {
-            const ev = appState.evaluations.find(e => e.id === evalId);
+        function exportSinglePDF(id) {
+            const ev = appState.evaluations.find(e => e.id === id);
             if (!ev) return;
-
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF();
-
-            // Set styling
-            doc.setFillColor(26, 26, 46); // Navy background header
-            doc.rect(0, 0, 210, 40, 'F');
-
-            doc.setTextColor(255, 255, 255);
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(18);
-            doc.text("Kanan.co Counsellor Evaluation Report", 14, 25);
-
-            doc.setTextColor(255, 107, 0); // Orange subtext
-            doc.setFontSize(10);
-            doc.text("QUALITY ASSURANCE DIVISION", 14, 32);
-
-            // Metadata info
-            doc.setTextColor(26, 26, 46);
-            doc.setFontSize(12);
-            doc.text(`Counsellor Name: ${ev.metadata.counsellor}`, 14, 55);
-            doc.text(`Vigilance Officer: ${ev.metadata.officer}`, 14, 62);
-            doc.text(`Branch: ${ev.metadata.branch}`, 14, 69);
-            doc.text(`Date: ${ev.metadata.date}`, 14, 76);
-            doc.text(`Product discussed: ${ev.metadata.product || 'N/A'}`, 14, 83);
-
-            // Final score box
-            doc.setFillColor(240, 240, 240);
-            doc.rect(140, 50, 56, 35, 'F');
-            doc.setTextColor(26, 26, 46);
-            doc.setFontSize(10);
-            doc.text("FINAL EVALUATION", 145, 58);
-            doc.setFontSize(18);
-            doc.setTextColor(255, 107, 0);
-            doc.text(`${ev.score} / 50`, 145, 70);
-            doc.setFontSize(10);
-            doc.setTextColor(80, 80, 80);
-            doc.text(ev.level, 145, 78);
-
-            // Draw divider line
-            doc.setDrawColor(200, 200, 200);
-            doc.line(14, 95, 196, 95);
-
-            // Section details
-            doc.setTextColor(26, 26, 46);
-            doc.setFontSize(12);
-            doc.setFont("helvetica", "bold");
-            doc.text("Section-wise Score Breakdown", 14, 105);
-
-            doc.setFont("helvetica", "normal");
-            doc.setFontSize(10);
-            let y = 115;
-            
-            FORM_SECTIONS.forEach(s => {
-                if (s.questions) {
-                    // Calculate subtotal
-                    let sum = 0;
-                    s.questions.forEach(q => {
-                        const val = ev.answers[q.id];
-                        if (val !== undefined) sum += Number(val);
-                    });
-
-                    doc.text(`${s.name}:`, 14, y);
-                    doc.setFont("helvetica", "bold");
-                    doc.text(`${sum} / ${s.maxMarks}`, 150, y);
-                    doc.setFont("helvetica", "normal");
-                    y += 8;
-
-                    if (y > 270) {
-                        doc.addPage();
-                        y = 20;
-                    }
-                }
-            });
-
-            // Overall suggestions
-            if (ev.answers.q31) {
-                y += 10;
-                if (y > 260) {
-                    doc.addPage();
-                    y = 20;
-                }
-                doc.setFont("helvetica", "bold");
-                doc.text("Suggestions & Next Steps:", 14, y);
-                y += 6;
-                doc.setFont("helvetica", "normal");
-                const splitText = doc.splitTextToSize(ev.answers.q31, 180);
-                doc.text(splitText, 14, y);
-            }
-
-            // Save file
-            doc.save(`Kanan_Evaluation_${ev.metadata.counsellor.replace(/\s+/g, '_')}_${ev.metadata.date}.pdf`);
-            showToast("PDF report downloaded!");
+            doc.text("Kanan.co Counsellor Evaluation Report", 14, 20);
+            doc.text(`Counsellor: ${ev.metadata.counsellor}`, 14, 30);
+            doc.text(`Vigilance Officer: ${ev.metadata.officer}`, 14, 38);
+            doc.text(`Branch: ${ev.metadata.branch}`, 14, 46);
+            doc.text(`Score: ${ev.score} / 50`, 14, 54);
+            doc.save(`Kanan_Evaluation_${ev.metadata.counsellor}_${ev.metadata.date}.pdf`);
+            showToast("PDF Downloaded!");
         }
 
-        // Excel Exporter (SheetJS)
         function exportFullDataExcel() {
-            if (appState.evaluations.length === 0) {
-                showToast("No data to export", "error");
-                return;
-            }
-
-            const formatted = appState.evaluations.map(ev => {
-                let row = {
-                    "Counsellor": ev.metadata.counsellor,
-                    "Vigilance Officer": ev.metadata.officer,
-                    "Date": ev.metadata.date,
-                    "Time In": ev.metadata.timeIn,
-                    "Time Out": ev.metadata.timeOut,
-                    "Branch": ev.metadata.branch,
-                    "Destination Country": ev.metadata.country,
-                    "Product": ev.metadata.product,
-                    "Final Score": ev.score,
-                    "Max Score": 50,
-                    "Performance Level": ev.level,
-                    "Overall Rating (Q30)": ev.answers.q30,
-                    "Suggestions (Q31)": ev.answers.q31,
-                    "HR/Management Follow-up (Q32)": ev.answers.q32
-                };
-
-                // Add each question score
-                for (let i = 1; i <= 29; i++) {
-                    row[`Q${i} Score`] = ev.answers[`q${i}`] !== undefined ? ev.answers[`q${i}`] : 'N/A';
-                    row[`Q${i} Observation Notes`] = ev.notes[`q${i}`] || '';
-                }
-                return row;
-            });
-
-            const worksheet = XLSX.utils.json_to_sheet(formatted);
-            const workbook = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(workbook, worksheet, "Evaluations");
-
-            XLSX.writeFile(workbook, `Kanan_Counsellor_Evaluations_Export_${new Date().toISOString().split('T')[0]}.xlsx`);
-            showToast("Excel spreadsheet downloaded!");
+            const formatted = appState.evaluations.map(ev => ({
+                "Counsellor": ev.metadata.counsellor,
+                "Vigilance Officer": ev.metadata.officer,
+                "Date": ev.metadata.date,
+                "Branch": ev.metadata.branch,
+                "Score": ev.score
+            }));
+            const ws = XLSX.utils.json_to_sheet(formatted);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Evaluations");
+            XLSX.writeFile(wb, "Kanan_Evaluations.xlsx");
+            showToast("Excel Exported!");
         }
 
-        // Export/Import JSON Config & Backup
         function exportDataJSON() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState.evaluations, null, 2));
-            const downloadAnchor = document.createElement('a');
-            downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `Kanan_Evaluations_Backup_${new Date().toISOString().split('T')[0]}.json`);
-            document.body.appendChild(downloadAnchor);
-            downloadAnchor.click();
-            downloadAnchor.remove();
-            showToast("JSON backup downloaded!");
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState.evaluations));
+            const dl = document.createElement('a');
+            dl.setAttribute("href", dataStr);
+            dl.setAttribute("download", "kanan_evaluations_backup.json");
+            dl.click();
         }
 
-        function importDataJSON(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    if (Array.isArray(imported)) {
-                        appState.evaluations = [...appState.evaluations, ...imported];
-                        // Deduplicate by ID
-                        const seenIds = new Set();
-                        appState.evaluations = appState.evaluations.filter(ev => {
-                            const duplicate = seenIds.has(ev.id);
-                            seenIds.add(ev.id);
-                            return !duplicate;
-                        });
-
-                        localStorage.setItem('kanan_evaluations', JSON.stringify(appState.evaluations));
-                        showToast(`Successfully imported ${imported.length} records!`);
-                        renderDashboard();
-                        renderHistory();
-                    } else {
-                        showToast("Invalid backup file structure", "error");
-                    }
-                } catch(err) {
-                    showToast("Failed to parse JSON backup", "error");
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        // URL parameters handling for direct navigation/actions
-        function checkUrlParams() {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('action') === 'new') {
-                startNewEvaluation();
+        function toggleDashboardContent() {
+            const el = document.getElementById('dashboard-collapsible-content');
+            const btn = document.querySelector('.toggle-section-btn');
+            if (el.style.display === 'none') {
+                el.style.display = 'block';
+                btn.innerText = 'Collapse Dashboard';
+            } else {
+                el.style.display = 'none';
+                btn.innerText = 'Expand Dashboard';
             }
+        }
+
+        function openSettingsModal() { document.getElementById('settings-modal').classList.add('active'); }
+        function closeSettingsModal() { document.getElementById('settings-modal').classList.remove('active'); }
+        function closeDetailModal() { document.getElementById('detail-modal').classList.remove('active'); }
+
+        function showToast(msg, type='success') {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').innerText = msg;
+            toast.className = `toast show ${type === 'danger' ? 'btn-danger' : 'btn-primary'}`;
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
         }
     </script>
 </body>
