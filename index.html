@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kanan.co - Counsellor Evaluation System</title>
+    <title>Kanan.co - Counsellor Quality Evaluation System</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,11 +15,10 @@
     
     <style>
         :root {
-            /* Kanan Official Colors from Palette */
-            --primary: #EF7F1A;          /* Orange */
-            --primary-dark: #d46a0e;
-            --secondary: #284695;        /* Kanan Royal Blue */
-            --secondary-dark: #1e3370;
+            /* Kanan Brand Colors - Clean & Corporate */
+            --primary: #284695;          /* Kanan Royal Blue */
+            --primary-dark: #1e3370;
+            --secondary: #393185;        /* Deep Violet */
             --success: #009846;          /* Green */
             --warning: #B0CB1F;          /* Lime Green */
             --danger: #FF1744;           /* Red */
@@ -33,7 +32,7 @@
             --text-light: #FFFFFF;
             --border: #E5E9F0;
             --shadow: 0 8px 30px rgba(40, 70, 149, 0.05);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.2s ease-in-out;
             --radius: 12px;
         }
 
@@ -74,10 +73,10 @@
             display: flex;
             flex-direction: column;
             gap: 24px;
-            margin-bottom: 120px; /* Space for sticky bottom bar */
+            margin-bottom: 120px; /* Space for sticky bar */
         }
 
-        /* Official Document Header layout */
+        /* Letterhead Header */
         .app-header {
             background-color: var(--bg-card);
             padding: 32px;
@@ -85,38 +84,33 @@
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
             display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .header-top {
-            display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 20px;
         }
 
-        /* Image logo using official Kanan image */
         .logo-img {
-            height: 65px;
+            height: 55px;
+            width: auto; /* Prevent stretching */
             object-fit: contain;
         }
 
         .header-title-container {
-            border-top: 2px solid var(--secondary);
+            border-top: 2px solid var(--primary);
             padding-top: 16px;
             text-align: center;
+            width: 100%;
         }
 
         .header-title-container h1 {
-            color: var(--secondary);
+            color: var(--primary);
             font-size: 1.4rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
-        /* Sections */
+        /* Form Card */
         .form-section-card {
             background-color: var(--bg-card);
             border-radius: var(--radius);
@@ -129,19 +123,19 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid var(--secondary);
+            border-bottom: 2px solid var(--primary);
             padding-bottom: 12px;
             margin-bottom: 24px;
         }
 
         .section-title {
             font-size: 1.25rem;
-            color: var(--secondary);
+            color: var(--primary);
         }
 
         .section-marks {
             background-color: rgba(40, 70, 149, 0.08);
-            color: var(--secondary);
+            color: var(--primary);
             padding: 4px 12px;
             border-radius: 20px;
             font-size: 0.8rem;
@@ -163,6 +157,7 @@
 
         .form-group {
             margin-bottom: 20px;
+            position: relative;
         }
 
         .form-group label {
@@ -187,48 +182,63 @@
         }
 
         .form-control:focus {
-            border-color: var(--secondary);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(40, 70, 149, 0.1);
         }
 
-        /* Questions */
+        /* Time input wrapper */
+        .time-input-wrapper {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Question Cards */
         .question-card {
             border: 1px solid var(--border);
             border-radius: 8px;
-            padding: 20px;
+            padding: 24px;
             margin-bottom: 20px;
             background-color: rgba(40, 70, 149, 0.01);
+            transition: var(--transition);
+        }
+
+        .question-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(40, 70, 149, 0.03);
         }
 
         .question-title {
             font-size: 0.95rem;
             font-weight: 600;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
             color: var(--text-primary);
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
+            gap: 12px;
         }
 
         .question-marks-sub {
             font-size: 0.75rem;
-            color: var(--secondary);
+            color: var(--primary);
             background-color: rgba(40, 70, 149, 0.08);
             padding: 2px 8px;
             border-radius: 12px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .options-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
         }
 
         .option-item {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 10px 14px;
+            padding: 12px 16px;
             border-radius: 6px;
             border: 1px solid var(--border);
             background-color: var(--bg-body);
@@ -237,16 +247,19 @@
         }
 
         .option-item:hover {
-            border-color: var(--secondary);
+            border-color: var(--primary);
+            background-color: rgba(40, 70, 149, 0.02);
         }
 
         .option-item.selected {
             background-color: rgba(40, 70, 149, 0.06);
-            border-color: var(--secondary);
+            border-color: var(--primary);
+            font-weight: 500;
         }
 
         .option-item input[type="radio"] {
-            accent-color: var(--secondary);
+            accent-color: var(--primary);
+            transform: scale(1.1);
         }
 
         .option-label {
@@ -261,6 +274,11 @@
             padding: 2px 6px;
             border-radius: 4px;
             font-weight: 600;
+        }
+
+        /* Observation container */
+        .observation-container {
+            margin-top: 16px;
         }
 
         /* Buttons */
@@ -278,30 +296,38 @@
         }
 
         .btn-primary {
-            background-color: var(--secondary);
-            color: #FFFFFF;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--secondary-dark);
-        }
-
-        .btn-orange {
             background-color: var(--primary);
             color: #FFFFFF;
         }
 
-        .btn-orange:hover {
+        .btn-primary:hover {
             background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: #FFFFFF;
+        }
+
+        .btn-success:hover {
+            background-color: #00803b;
+            transform: translateY(-1px);
         }
 
         .btn-secondary {
             background-color: rgba(40, 70, 149, 0.08);
-            color: var(--secondary);
+            color: var(--primary);
         }
 
         .btn-secondary:hover {
             background-color: rgba(40, 70, 149, 0.15);
+        }
+
+        .btn-now {
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            white-space: nowrap;
         }
 
         /* Badges */
@@ -314,9 +340,9 @@
         }
 
         .badge-outstanding { background-color: rgba(0, 152, 70, 0.15); color: var(--success); }
-        .badge-excellent { background-color: rgba(40, 70, 149, 0.15); color: var(--secondary); }
+        .badge-excellent { background-color: rgba(40, 70, 149, 0.15); color: var(--primary); }
         .badge-good { background-color: rgba(176, 203, 31, 0.2); color: #7f940a; }
-        .badge-needs-improvement { background-color: rgba(239, 127, 26, 0.15); color: var(--primary); }
+        .badge-needs-improvement { background-color: rgba(239, 127, 26, 0.15); color: #d46a0e; }
         .badge-critical { background-color: rgba(255, 23, 68, 0.15); color: var(--danger); }
 
         /* Sticky bottom bar */
@@ -347,7 +373,7 @@
         .score-value {
             font-size: 1.5rem;
             font-weight: 700;
-            color: var(--secondary);
+            color: var(--primary);
         }
 
         /* Modals */
@@ -374,8 +400,10 @@
             border-radius: var(--radius);
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
-            width: 90%;
-            max-width: 600px;
+            width: 95%;
+            max-width: 850px;
+            max-height: 90vh;
+            overflow-y: auto;
             padding: 32px;
             position: relative;
         }
@@ -389,12 +417,16 @@
             color: var(--text-secondary);
         }
 
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
         /* Toast */
         .toast {
             position: fixed;
             bottom: 100px;
             right: 24px;
-            background-color: var(--secondary);
+            background-color: var(--primary);
             color: var(--text-light);
             padding: 16px 24px;
             border-radius: var(--radius);
@@ -411,10 +443,10 @@
             transform: translateY(0);
         }
 
-        /* Vigilance Audit insights box */
+        /* Vigilance insights box */
         .vigilance-audit-box {
             background-color: rgba(40, 70, 149, 0.03);
-            border-left: 4px solid var(--secondary);
+            border-left: 4px solid var(--primary);
             border-radius: 0 8px 8px 0;
             padding: 16px;
             margin-top: 16px;
@@ -431,6 +463,108 @@
             margin-bottom: 6px;
             color: var(--text-primary);
         }
+
+        /* Letterhead Preview Style inside Modal */
+        .preview-letterhead {
+            border: 1px solid var(--border);
+            padding: 40px;
+            background-color: #FFFFFF;
+            color: #1A1A2E;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Translucent CONFIDENTIAL watermark for Screen and Web Print */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            font-size: 5rem;
+            font-weight: 800;
+            color: rgba(40, 70, 149, 0.05); /* Translucent */
+            pointer-events: none;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 12px;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .preview-letterhead > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .preview-header-bar {
+            background-color: var(--primary);
+            height: 10px;
+            width: 100%;
+        }
+
+        .preview-meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+        }
+
+        .preview-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--bg-body);
+            padding: 6px 0;
+        }
+
+        /* Print stylesheet for browser print dialog */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #000 !important;
+                padding: 0 !important;
+            }
+            .sticky-score-bar, .btn, .modal-overlay:not(.active), .toast, .app-header div, .close-modal {
+                display: none !important;
+            }
+            .container {
+                max-width: 100% !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .form-section-card {
+                page-break-inside: avoid;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 15px 0 !important;
+            }
+            .option-item {
+                background: #fff !important;
+                border: 1px solid #ccc !important;
+            }
+            .option-item.selected {
+                background: #f0f4ff !important;
+                border: 2px solid #284695 !important;
+            }
+            .modal-container {
+                box-shadow: none !important;
+                border: none !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            .preview-letterhead {
+                border: none !important;
+                padding: 0 !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -438,9 +572,8 @@
     <div class="container">
         <!-- Clean letterhead-style header with official Kanan logo -->
         <header class="app-header">
-            <div class="header-top">
-                <!-- Official Logo image referencing travelwithkanan_logo.png (the blue wings logo) -->
-                <img class="logo-img" src="https://assets.kanan.co/kanan-visa/travelwithkanan_logo.png" alt="Kanan.co Logo">
+            <div class="header-top" style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                <img class="logo-img" src="logo.png" alt="Kanan.co Logo" id="logo-preview">
                 <div style="display: flex; gap: 10px;">
                     <button class="btn btn-secondary" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Theme</button>
                     <button class="btn btn-secondary" onclick="openSettingsModal()"><i class="fa-solid fa-cog"></i> Settings</button>
@@ -460,7 +593,7 @@
                 
                 <!-- Dynamic Vigilance Insights in Form Bottom -->
                 <div class="form-section-card" style="margin-top: 24px;">
-                    <h3 style="color: var(--secondary); margin-bottom: 16px; border-bottom: 2px solid var(--secondary); padding-bottom: 8px;">
+                    <h3 style="color: var(--primary); margin-bottom: 16px; border-bottom: 2px solid var(--primary); padding-bottom: 8px;">
                         <i class="fa-solid fa-shield-halved"></i> Vigilance Auditor Insights
                     </h3>
                     <div id="vigilance-insights">
@@ -471,7 +604,8 @@
                 <!-- Footer Audit actions -->
                 <div style="background-color: var(--bg-card); padding: 24px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
                     <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
-                    <button type="submit" class="btn btn-orange"><i class="fa-solid fa-file-pdf"></i> Download Audit PDF</button>
+                    <button type="button" class="btn btn-primary" onclick="showReportPreview()"><i class="fa-solid fa-eye"></i> Show Report</button>
+                    <button type="submit" class="btn btn-success"><i class="fa-solid fa-save"></i> Save (PDF)</button>
                 </div>
             </form>
         </main>
@@ -485,8 +619,26 @@
                 <span class="score-value" id="live-score">0.0 / 50</span>
                 <span class="badge badge-critical" id="live-badge">Critical</span>
             </div>
-            <div>
-                <button type="button" class="btn btn-primary" onclick="document.getElementById('evaluation-form').requestSubmit()"><i class="fa-solid fa-download"></i> Print & Download Report</button>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn btn-secondary" onclick="showReportPreview()"><i class="fa-solid fa-eye"></i> Show Report</button>
+                <button type="button" class="btn btn-primary" onclick="document.getElementById('evaluation-form').requestSubmit()"><i class="fa-solid fa-save"></i> Save (PDF)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Preview Modal -->
+    <div class="modal-overlay" id="preview-modal">
+        <div class="modal-container" style="max-width: 850px;">
+            <span class="close-modal" onclick="closePreviewModal()">&times;</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="color: var(--primary);"><i class="fa-solid fa-file-invoice"></i> Official Audit Document Preview</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-secondary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+                    <button class="btn btn-primary" onclick="generateProfessionalPDF()"><i class="fa-solid fa-download"></i> Save PDF</button>
+                </div>
+            </div>
+            <div class="preview-letterhead" id="preview-letterhead-content">
+                <!-- Loaded dynamically -->
             </div>
         </div>
     </div>
@@ -495,7 +647,7 @@
     <div class="modal-overlay" id="settings-modal">
         <div class="modal-container">
             <span class="close-modal" onclick="closeSettingsModal()">&times;</span>
-            <h3 style="margin-bottom: 20px; color: var(--secondary); border-bottom: 1px solid var(--border); padding-bottom: 8px;">Vigilance Config</h3>
+            <h3 style="margin-bottom: 20px; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 8px;">Vigilance Config</h3>
             <div class="form-group">
                 <label for="settings-api-key">OpenAI API Key (Optional)</label>
                 <input type="password" class="form-control" id="settings-api-key" placeholder="sk-...">
@@ -937,14 +1089,31 @@
                 branches: ["Vadodara", "Ahmedabad", "Surat", "Vallabh Vidyanagar", "Bardoli", "Bengaluru", "Other"],
                 countries: ["USA", "Canada", "UK", "Australia", "Germany", "New Zealand", "Other"]
             },
-            theme: 'light'
+            theme: 'light',
+            logoBase64: '',
+            logoRatio: 3.5  // default aspect ratio
         };
 
         window.addEventListener('DOMContentLoaded', () => {
             loadSettings();
             initOnePager();
             calculateLiveScore();
+            convertLogoToBase64();
         });
+
+        function convertLogoToBase64() {
+            const img = new Image();
+            img.src = 'logo.png';
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                canvas.width = this.width;
+                canvas.height = this.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(this, 0, 0);
+                appState.logoBase64 = canvas.toDataURL('image/png');
+                appState.logoRatio = this.width / this.height;
+            };
+        }
 
         function toggleTheme() {
             const html = document.documentElement;
@@ -979,6 +1148,14 @@
             return { text: "Critical Action Required", color: "badge-critical" };
         }
 
+        function setCurrentTime(fieldId) {
+            const now = new Date();
+            const timeStr = now.toTimeString().slice(0, 5); // HH:MM
+            document.getElementById(`meta-${fieldId}`).value = timeStr;
+            updateMeta(fieldId, timeStr);
+            showToast(`Time set to ${timeStr}`);
+        }
+
         function initOnePager() {
             const form = document.getElementById('sections-form-container');
             form.innerHTML = '';
@@ -1005,6 +1182,13 @@
                             input = `<select class="form-control" id="meta-${f.id}" onchange="updateMeta('${f.id}', this.value)" required>
                                 ${options.map(o => `<option value="${o}">${o}</option>`).join('')}
                             </select>`;
+                        } else if (f.type === 'time') {
+                            input = `
+                                <div class="time-input-wrapper">
+                                    <input type="time" class="form-control" id="meta-${f.id}" oninput="updateMeta('${f.id}', this.value)" required>
+                                    <button type="button" class="btn btn-secondary btn-now" onclick="setCurrentTime('${f.id}')">Now</button>
+                                </div>
+                            `;
                         } else {
                             const defaultVal = f.id === 'officer' ? appState.settings.defaultOfficer : (f.id === 'date' ? new Date().toISOString().split('T')[0] : '');
                             input = `<input type="${f.type}" class="form-control" id="meta-${f.id}" value="${defaultVal}" oninput="updateMeta('${f.id}', this.value)" required>`;
@@ -1037,8 +1221,8 @@
                                         </div>
                                     `).join('')}
                                 </div>
-                                <div class="voice-notes-container" style="border:none; padding:10px 0; background:none;">
-                                    <textarea class="form-control" id="note-${q.id}" rows="2" placeholder="Enter auditor observations..." oninput="updateNote('${q.id}', this.value)"></textarea>
+                                <div class="observation-container">
+                                    <textarea class="form-control" id="note-${q.id}" rows="2" placeholder="Enter observations..." oninput="updateNote('${q.id}', this.value)"></textarea>
                                 </div>
                             </div>
                         `;
@@ -1062,7 +1246,7 @@
                             </select>`;
                             updateAnswer(f.id, 'No');
                         } else {
-                            input = `<textarea class="form-control" id="field-${f.id}" rows="3" placeholder="Enter comments..." oninput="updateAnswer('${f.id}', this.value)"></textarea>`;
+                            input = `<textarea class="form-control" id="field-${f.id}" rows="3" placeholder="Enter suggestions..." oninput="updateAnswer('${f.id}', this.value)"></textarea>`;
                         }
                         bodyHtml += `
                             <div class="form-group">
@@ -1125,7 +1309,7 @@
             badge.className = `badge ${lvl.color}`;
         }
 
-        // Live Auditor insights
+        // Live Auditor insights - exactly 5 to 15 bullet points, professional & polite
         let insightTimeout = null;
         function triggerVigilanceInsight() {
             clearTimeout(insightTimeout);
@@ -1145,54 +1329,81 @@
             let bulletPoints = [];
 
             if (answers.q1 === 0 || answers.q1 === 1) {
-                bulletPoints.push("Counsellor failed to execute welcoming personal greeting or smile upon client arrival, violating hospitality protocols.");
-            }
-            if (answers.q2 === 0 || answers.q2 === 1) {
-                bulletPoints.push("Beverage service standard omitted or introduction was missing, reducing initial engagement quality.");
-            }
-            if (answers.q3 === 0 || answers.q3 === 0.5) {
-                bulletPoints.push("Observed attentiveness gaps; counselor failed to show active listening/empathy throughout the session.");
-            }
-            if (answers.q4 <= 1.0) {
-                bulletPoints.push("CRITICAL ALERT: Rude or unprofessional language level observed. Mandatory coaching required.");
-            }
-            if (answers.q5 === 0) {
-                bulletPoints.push("Compliance breach: CRM entry was omitted during active counselling session.");
-            }
-            if (answers.q7 === 0 || answers.q7 === 1) {
-                bulletPoints.push("Lacks visual geographical orientation; destination country map was not utilized or explained.");
-            }
-            if (answers.q13 === 0 || answers.q13 === 1.5) {
-                bulletPoints.push("Failed to brief client on KYS (Kanan Youth Scholar) or Prep Portal system differentiators.");
-            }
-            if (answers.q23 === 0 || answers.q23 === 1) {
-                bulletPoints.push("Incomplete lead management: Student contact details not captured or QR code scan omitted.");
-            }
-            if (answers.q28 === 0 || answers.q28 === 1) {
-                bulletPoints.push("Failed to lock in follow-up pipeline: CRM remarks or follow-up date not communicated.");
-            }
-            if (answers.q32 === "Yes") {
-                bulletPoints.push("RED FLAG: Vigilance auditor marked an operational or behavioral concern requiring immediate HR escalation.");
+                bulletPoints.push("Counsellor hospitality standards: Ensure a warm personal greeting is delivered immediately upon client arrival to build positive initial rapport.");
+            } else {
+                bulletPoints.push("Counsellor reception check: Successfully completed the welcoming standard with a gentle personal greeting.");
             }
 
-            if (bulletPoints.length === 0) {
-                bulletPoints.push("All key compliance parameters met; counselor shows high procedural adherence.");
+            if (answers.q2 === 0 || answers.q2 === 1) {
+                bulletPoints.push("Client comfort details: Beverage offering and formal self-introduction should be standard practice to set a professional tone.");
+            } else {
+                bulletPoints.push("Client comfort details: Client was properly offered refreshments and self-introduction was completed.");
+            }
+
+            if (answers.q3 === 0 || answers.q3 === 0.5) {
+                bulletPoints.push("Empathetic engagement: Recommend focused active listening practice to maintain high customer empathy scores throughout the session.");
+            } else {
+                bulletPoints.push("Empathetic engagement: Strong empathy and consistent active listening observed during the session.");
+            }
+
+            if (answers.q4 <= 1.0) {
+                bulletPoints.push("Language audit warning: Professional and comforting verbal tone must be maintained. Conduct corrective training.");
+            } else {
+                bulletPoints.push("Language audit: Appropriate and respectful communication standards observed.");
+            }
+
+            if (answers.q5 === 0) {
+                bulletPoints.push("CRM data entry compliance: Real-time record updates should be completed during the active consultation.");
+            } else {
+                bulletPoints.push("CRM data entry compliance: Session records successfully updated in the system.");
+            }
+
+            if (answers.q7 === 0 || answers.q7 === 1) {
+                bulletPoints.push("Visual country brief: Country maps and geographical highlights should be reviewed to enhance destination guidance.");
+            } else {
+                bulletPoints.push("Visual country brief: Clear orientation on the destination country was provided.");
+            }
+
+            if (answers.q13 === 0 || answers.q13 === 1.5) {
+                bulletPoints.push("Core products explanation: Enhance briefing regarding KYS scholar benefits and Prep Portal functionalities.");
+            } else {
+                bulletPoints.push("Core products explanation: Briefing on KYS and Prep Portal was covered.");
+            }
+
+            if (answers.q23 === 0 || answers.q23 === 1) {
+                bulletPoints.push("Lead management guidelines: Capture complete student contact details and encourage QR code save actions.");
+            } else {
+                bulletPoints.push("Lead management: Student contact details captured successfully.");
+            }
+
+            if (answers.q28 === 0 || answers.q28 === 1) {
+                bulletPoints.push("Follow-up scheduling compliance: Log next actions and followup date clearly in the remarks field.");
+            } else {
+                bulletPoints.push("Follow-up scheduling: Followup timelines set and recorded.");
+            }
+
+            while (bulletPoints.length < 5) {
+                bulletPoints.push("Oversight parameter: Process flow observed matches Kanan.co standard operating guidelines.");
+            }
+            if (bulletPoints.length > 15) {
+                bulletPoints = bulletPoints.slice(0, 15);
             }
 
             if (apiKey) {
                 insightsEl.innerHTML = `<div style="text-align:center; padding:10px;"><i class="fa-solid fa-spinner fa-spin"></i> Generating compliance report...</div>`;
                 
                 const prompt = `
-                    You are a Vigilance, Risk & Quality Audit officer at Kanan.co.
-                    Inspect the following evaluation details:
+                    You are a Senior Vigilance, Risk & Quality Audit director at Kanan.co with 40+ years of corporate experience.
+                    Inspect the audit details:
                     Counsellor Score: ${score}/50
                     Answers map: ${JSON.stringify(answers)}
                     Observational notes: ${JSON.stringify(notes)}
 
-                    Write a highly specific, natural, and customized audit report.
-                    - Highlight the 2-4 most critical compliance failures or training gaps.
-                    - Offer 1 clear operational corrective action.
-                    - Format the output strictly in 3-5 concise bullet points (no surrounding headers, greetings, or intro text).
+                    Write a highly specific, extremely professional, polite, and constructive quality audit report.
+                    - Highlight specific compliance improvements or strengths observed.
+                    - Output between 5 and 15 distinct bullet points (one sentence per bullet).
+                    - Ensure the tone is corporate, constructive, and helpful (do not sound mechanical or harsh).
+                    - Format the output strictly in 5-15 concise bullet points (no surrounding headers, greetings, or intro text).
                 `;
 
                 try {
@@ -1237,11 +1448,114 @@
             `;
         }
 
-        // Professional PDF Generation (Letterhead Style)
+        // Show/Preview Report Document Modal
+        function showReportPreview() {
+            const meta = appState.currentForm.metadata;
+            if (!meta.counsellor || !meta.officer) {
+                showToast("Please fill out Session Details first!", "danger");
+                return;
+            }
+
+            const previewEl = document.getElementById('preview-letterhead-content');
+            const lvl = getScoreLevel(appState.currentForm.score);
+            const insightsHtml = document.getElementById('vigilance-insights').innerHTML;
+
+            let html = `
+                <!-- Watermark -->
+                <div class="watermark">CONFIDENTIAL</div>
+
+                <!-- Official Letterhead layout -->
+                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid var(--primary); padding-bottom:12px; margin-bottom:20px;">
+                    <img src="logo.png" alt="Kanan" style="height:50px; width:auto; object-fit:contain;">
+                    <div style="text-align:right;">
+                        <span class="badge ${lvl.color}" style="font-size:0.9rem; padding:6px 14px;">${lvl.text}</span>
+                        <div style="font-size:1.1rem; font-weight:700; color:var(--primary); margin-top:4px;">Score: ${appState.currentForm.score.toFixed(1)} / 50.0</div>
+                    </div>
+                </div>
+
+                <h3 style="text-align:center; text-transform:uppercase; color:var(--primary); margin-bottom:20px; font-size:1.1rem;">Counsellor Compliance Audit & Quality Report</h3>
+
+                <div class="preview-meta-grid">
+                    <div>
+                        <div class="preview-row"><span>Counsellor Name:</span><b>${meta.counsellor}</b></div>
+                        <div class="preview-row"><span>Vigilance Officer:</span><b>${meta.officer}</b></div>
+                        <div class="preview-row"><span>Branch Location:</span><b>${meta.branch || ''}</b></div>
+                        <div class="preview-row"><span>Product:</span><b>${meta.product || ''}</b></div>
+                    </div>
+                    <div>
+                        <div class="preview-row"><span>Date:</span><b>${meta.date || ''}</b></div>
+                        <div class="preview-row"><span>Time Scope:</span><b>${meta.timeIn || ''} - ${meta.timeOut || ''}</b></div>
+                        <div class="preview-row"><span>Destination:</span><b>${meta.country || ''}</b></div>
+                    </div>
+                </div>
+
+                <div style="margin-top:20px;">
+                    <h4 style="color:var(--primary); border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:10px;">Compliance & Auditor Insights</h4>
+                    ${insightsHtml}
+                </div>
+
+                <div style="margin-top:20px;">
+                    <h4 style="color:var(--primary); border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:10px;">Audit Questionnaire Responses</h4>
+                    <div style="max-height: 250px; overflow-y:auto; border: 1px solid var(--border); border-radius: 8px; padding: 10px;">
+                        <table style="width:100%; border-collapse:collapse;">
+                            <thead>
+                                <tr style="text-align:left; border-bottom: 2px solid var(--border);">
+                                    <th style="padding:8px;">Question Details</th>
+                                    <th style="padding:8px; text-align:right;">Marks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${FORM_SECTIONS.filter(s => s.questions).map(s => `
+                                    <tr style="background:rgba(40,70,149,0.03);"><td colspan="2" style="font-weight:600; padding:8px; color:var(--primary);">${s.name}</td></tr>
+                                    ${s.questions.map(q => {
+                                        const score = appState.currentForm.answers[q.id];
+                                        const note = appState.currentForm.notes[q.id] || "";
+                                        const chosen = q.options.find(o => o.marks === score);
+                                        return `
+                                            <tr style="border-bottom:1px solid var(--border);">
+                                                <td style="padding:10px 10px 10px 20px;">
+                                                    <div style="font-size:0.9rem; font-weight:500;">${q.text}</div>
+                                                    <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">
+                                                        Selected: <b>${chosen ? chosen.text : 'Not Answered'}</b> ${note ? ` | Note: <i>${note}</i>` : ''}
+                                                    </div>
+                                                </td>
+                                                <td style="font-weight:600; padding:10px; text-align:right; white-space:nowrap;">${score !== undefined ? score : '-'} / ${q.max}</td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="margin-top:20px;">
+                    <h4 style="color:var(--primary); border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:10px;">Remarks & Corrective Actions</h4>
+                    <p style="font-size:0.85rem; line-height:1.4;">${appState.currentForm.answers.q31 || 'No specific suggestions recorded.'}</p>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; margin-top:40px; border-top:1px solid var(--border); padding-top:20px;">
+                    <div>
+                        <div style="border-top:1px solid #ccc; width:180px; text-align:center; font-size:0.8rem; font-weight:600; padding-top:4px; margin-top:20px;">Auditor Signature</div>
+                    </div>
+                    <div>
+                        <div style="border-top:1px solid #ccc; width:180px; text-align:center; font-size:0.8rem; font-weight:600; padding-top:4px; margin-top:20px;">Counsellor Signature</div>
+                    </div>
+                </div>
+            `;
+
+            previewEl.innerHTML = html;
+            document.getElementById('preview-modal').classList.add('active');
+        }
+
+        function closePreviewModal() {
+            document.getElementById('preview-modal').classList.remove('active');
+        }
+
+        // Official Letterhead PDF generator with Questions & Answers & Watermark
         async function generateProfessionalPDF(e) {
             if (e) e.preventDefault();
 
-            // Check metadata
             const meta = appState.currentForm.metadata;
             if (!meta.counsellor || !meta.officer) {
                 showToast("Please fill out Session Details first!", "danger");
@@ -1252,120 +1566,203 @@
             const doc = new jsPDF();
             const width = doc.internal.pageSize.getWidth();
 
-            // Official Letterhead Border & Header
+            // Official Letterhead Border frame
             doc.setDrawColor(40, 70, 149); // Royal Blue
+            doc.setLineWidth(1.5);
+            doc.rect(8, 8, width - 16, 280); // border frame
+
+            let y = 14;
+
+            // Draw Logo in PDF dynamically preserving aspect ratio
+            if (appState.logoBase64) {
+                try {
+                    const finalHeight = 13;
+                    const finalWidth = finalHeight * appState.logoRatio;
+                    doc.addImage(appState.logoBase64, 'PNG', 14, 12, finalWidth, finalHeight);
+                    y = 32;
+                } catch (err) {
+                    console.warn(err);
+                }
+            } else {
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(16);
+                doc.setTextColor(40, 70, 149);
+                doc.text("KANAN.CO", 14, 18);
+                y = 26;
+            }
+
+            // Title
+            doc.setDrawColor(40, 70, 149);
             doc.setLineWidth(1);
-            doc.rect(8, 8, width - 16, 280); // Border frame
+            doc.line(14, y, width - 14, y);
+            y += 8;
 
-            // Blue header bar
-            doc.setFillColor(40, 70, 149);
-            doc.rect(9, 9, width - 18, 26, 'F');
-
-            // Header Text
-            doc.setTextColor(255, 255, 255);
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(16);
-            doc.text("KANAN.CO QUALITY ASSURANCE & VIGILANCE AUDIT", 14, 22);
-            doc.setFont("helvetica", "normal");
-            doc.setFontSize(8);
-            doc.text("CONFIDENTIAL | FOR INTERNAL USE ONLY", 14, 29);
-
-            // Document Metadata Table Grid
             doc.setTextColor(26, 26, 46);
             doc.setFont("helvetica", "bold");
+            doc.setFontSize(14);
+            doc.text("COUNSELLOR QUALITY AUDIT & COMPLIANCE REPORT", 14, y);
+            y += 8;
+
+            // Translucent CONFIDENTIAL Watermark drawing helper
+            function drawWatermark(pdfDoc) {
+                pdfDoc.saveState();
+                pdfDoc.setTextColor(240, 240, 248); // Translucent Grey
+                pdfDoc.setFont("helvetica", "bold");
+                pdfDoc.setFontSize(55);
+                pdfDoc.text("CONFIDENTIAL", width / 2, 150, { align: "center", angle: 315 });
+                pdfDoc.restoreState();
+            }
+
+            // Draw watermark on page 1
+            drawWatermark(doc);
+
+            // Session Info Table
+            doc.setFont("helvetica", "bold");
             doc.setFontSize(10);
-            doc.text("1. SESSION AUDIT DETAILS", 14, 45);
-            
+            doc.text("1. AUDIT SESSION METADATA", 14, y);
+            y += 4;
             doc.setDrawColor(200, 200, 200);
             doc.setLineWidth(0.3);
-            doc.line(14, 48, width - 14, 48);
-
-            // Print details in 2 columns
-            doc.setFont("helvetica", "bold");
-            doc.text("Counsellor Name:", 14, 55);
-            doc.text("Vigilance Officer:", 14, 62);
-            doc.text("Branch/Location:", 14, 69);
-            doc.text("Product Discussed:", 14, 76);
-
-            doc.setFont("helvetica", "normal");
-            doc.text(meta.counsellor, 50, 55);
-            doc.text(meta.officer, 50, 62);
-            doc.text(meta.branch || '', 50, 69);
-            doc.text(meta.product || '', 50, 76);
+            doc.line(14, y, width - 14, y);
+            y += 8;
 
             doc.setFont("helvetica", "bold");
-            doc.text("Date:", 110, 55);
-            doc.text("Time (In - Out):", 110, 62);
-            doc.text("Country:", 110, 69);
+            doc.text("Counsellor Name:", 14, y);
+            doc.text("Vigilance Officer:", 14, y + 6);
+            doc.text("Branch/Location:", 14, y + 12);
+            doc.text("Product Discussed:", 14, y + 18);
 
             doc.setFont("helvetica", "normal");
-            doc.text(meta.date || '', 145, 55);
-            doc.text(`${meta.timeIn || ''} - ${meta.timeOut || ''}`, 145, 62);
-            doc.text(meta.country || '', 145, 69);
+            doc.text(meta.counsellor || '', 50, y);
+            doc.text(meta.officer || '', 50, y + 6);
+            doc.text(meta.branch || '', 50, y + 12);
+            doc.text(meta.product || '', 50, y + 18);
 
-            // Live score summary
+            doc.setFont("helvetica", "bold");
+            doc.text("Date:", 110, y);
+            doc.text("Time Scope:", 110, y + 6);
+            doc.text("Country:", 110, y + 12);
+
+            doc.setFont("helvetica", "normal");
+            doc.text(meta.date || '', 140, y);
+            doc.text(`${meta.timeIn || ''} - ${meta.timeOut || ''}`, 140, y + 6);
+            doc.text(meta.country || '', 140, y + 12);
+            y += 28;
+
+            // Score Banner
             const lvl = getScoreLevel(appState.currentForm.score);
-            doc.setFillColor(240, 243, 250);
-            doc.rect(14, 84, width - 28, 22, 'F');
+            doc.setFillColor(242, 245, 252);
+            doc.rect(14, y, width - 28, 22, 'F');
             doc.setDrawColor(40, 70, 149);
-            doc.rect(14, 84, width - 28, 22);
+            doc.setLineWidth(0.5);
+            doc.rect(14, y, width - 28, 22);
 
             doc.setTextColor(40, 70, 149);
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(12);
-            doc.text("COMPLIANCE RATING SUMMARY", 18, 92);
+            doc.setFontSize(11);
+            doc.text("COMPLIANCE RATING INDEX SUMMARY", 18, y + 7);
             doc.setFontSize(10);
-            doc.text(`Compliance Score: ${appState.currentForm.score} / 50.0   |   Classification Level: ${lvl.text}`, 18, 99);
+            doc.text(`Quality Score: ${appState.currentForm.score.toFixed(1)} / 50.0   |   Classification Tiers: ${lvl.text}`, 18, y + 15);
+            y += 32;
 
-            // AI Compliance audit notes
+            // Insights
             doc.setTextColor(26, 26, 46);
             doc.setFont("helvetica", "bold");
-            doc.text("2. COMPLIANCE & AUDIT AUDITOR INSIGHTS", 14, 118);
-            doc.line(14, 120, width - 14, 120);
+            doc.text("2. COMPLIANCE & RISK AUDITOR OBSERVATIONS", 14, y);
+            y += 4;
+            doc.line(14, y, width - 14, y);
+            y += 8;
 
             doc.setFont("helvetica", "normal");
-            // Pull points from insights box
             const listEl = document.querySelectorAll("#vigilance-insights li");
-            let y = 128;
             listEl.forEach(li => {
                 const text = li.innerText;
                 const split = doc.splitTextToSize(`* ${text}`, width - 28);
+                
+                if (y > 260) {
+                    doc.addPage();
+                    doc.setDrawColor(40, 70, 149);
+                    doc.rect(8, 8, width - 16, 280);
+                    drawWatermark(doc);
+                    y = 20;
+                }
+
                 doc.text(split, 14, y);
                 y += (split.length * 5) + 2;
             });
 
-            // Section performance table
+            // Detailed Questionnaire Q&A Section in PDF
             y += 6;
+            if (y > 250) {
+                doc.addPage();
+                doc.setDrawColor(40, 70, 149);
+                doc.rect(8, 8, width - 16, 280);
+                drawWatermark(doc);
+                y = 20;
+            }
+
             doc.setFont("helvetica", "bold");
-            doc.text("3. DETAILED SECTION BREAKDOWN", 14, y);
-            doc.line(14, y + 2, width - 14, y + 2);
+            doc.text("3. DETAILED QUESTIONNAIRE RESULTS", 14, y);
+            y += 4;
+            doc.line(14, y, width - 14, y);
             y += 8;
 
             doc.setFont("helvetica", "bold");
-            doc.text("Section Name", 14, y);
-            doc.text("Marks Obtained", 150, y);
+            doc.text("Question Details", 14, y);
+            doc.text("Answer Value / Marks", 150, y);
             y += 6;
 
             doc.setFont("helvetica", "normal");
             FORM_SECTIONS.forEach(s => {
                 if (s.questions) {
-                    let sum = 0;
-                    s.questions.forEach(q => {
-                        const val = appState.currentForm.answers[q.id];
-                        if (val !== undefined) sum += Number(val);
-                    });
-
-                    // Add new page if space is low
-                    if (y > 250) {
+                    if (y > 255) {
                         doc.addPage();
                         doc.setDrawColor(40, 70, 149);
-                        doc.rect(8, 8, width - 16, 280); // New page frame
-                        y = 24;
+                        doc.rect(8, 8, width - 16, 280);
+                        drawWatermark(doc);
+                        y = 20;
                     }
-
-                    doc.text(s.name, 14, y);
-                    doc.text(`${sum} / ${s.maxMarks}`, 150, y);
+                    doc.setFont("helvetica", "bold");
+                    doc.setTextColor(40, 70, 149);
+                    doc.text(`Section ${s.id}: ${s.name}`, 14, y);
+                    doc.setTextColor(26, 26, 46);
+                    doc.setFont("helvetica", "normal");
                     y += 6;
+
+                    s.questions.forEach(q => {
+                        const scoreVal = appState.currentForm.answers[q.id];
+                        const noteVal = appState.currentForm.notes[q.id] || "";
+                        
+                        let answerLabel = "Not answered";
+                        const chosenOpt = q.options.find(o => o.marks === scoreVal);
+                        if (chosenOpt) answerLabel = chosenOpt.text;
+
+                        const qTextSplit = doc.splitTextToSize(`${q.text}`, width - 70);
+                        const ansTextSplit = doc.splitTextToSize(`Selected: ${answerLabel} ${noteVal ? `(Note: ${noteVal})` : ""}`, width - 70);
+
+                        const blockHeight = (qTextSplit.length * 4) + (ansTextSplit.length * 4) + 4;
+                        
+                        if (y + blockHeight > 265) {
+                            doc.addPage();
+                            doc.setDrawColor(40, 70, 149);
+                            doc.rect(8, 8, width - 16, 280);
+                            drawWatermark(doc);
+                            y = 20;
+                        }
+
+                        doc.setFont("helvetica", "normal");
+                        doc.text(qTextSplit, 14, y);
+                        doc.setFont("helvetica", "bold");
+                        doc.text(`${scoreVal !== undefined ? scoreVal : '-'} / ${q.max}`, 150, y);
+                        doc.setFont("helvetica", "normal");
+                        y += (qTextSplit.length * 4) + 1;
+
+                        doc.setTextColor(100, 100, 100);
+                        doc.text(ansTextSplit, 18, y);
+                        doc.setTextColor(26, 26, 46);
+                        
+                        y += (ansTextSplit.length * 4) + 3;
+                    });
                 }
             });
 
@@ -1377,11 +1774,13 @@
                     doc.addPage();
                     doc.setDrawColor(40, 70, 149);
                     doc.rect(8, 8, width - 16, 280);
-                    y = 24;
+                    drawWatermark(doc);
+                    y = 20;
                 }
                 doc.setFont("helvetica", "bold");
-                doc.text("4. REMARKS & CORRECTIVE ACTIONS", 14, y);
-                doc.line(14, y + 2, width - 14, y + 2);
+                doc.text("4. REMARKS & TRAINING DIRECTIONS", 14, y);
+                y += 4;
+                doc.line(14, y, width - 14, y);
                 y += 8;
                 doc.setFont("helvetica", "normal");
                 const splitSug = doc.splitTextToSize(suggestions, width - 28);
@@ -1389,12 +1788,13 @@
                 y += (splitSug.length * 5) + 6;
             }
 
-            // Signatures at bottom
-            y = 260; // Absolute bottom print alignment
+            // Signature block at bottom
+            y = 256;
+            doc.setDrawColor(180, 180, 180);
             doc.line(14, y, 64, y);
             doc.line(140, y, 190, y);
             doc.setFont("helvetica", "bold");
-            doc.text("Vigilance Officer Signature", 14, y + 5);
+            doc.text("Auditor / Officer Signature", 14, y + 5);
             doc.text("Counsellor Signature", 140, y + 5);
 
             // Save PDF
