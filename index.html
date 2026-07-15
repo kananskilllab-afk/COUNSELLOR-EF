@@ -15,7 +15,7 @@
     
     <style>
         :root {
-            /* Kanan Official Colors */
+            /* Kanan Official Colors from Palette */
             --primary: #EF7F1A;          /* Orange */
             --primary-dark: #d46a0e;
             --secondary: #284695;        /* Kanan Royal Blue */
@@ -68,26 +68,25 @@
             font-weight: 600;
         }
 
-        /* Clean document-like container */
         .container {
             width: 100%;
             max-width: 900px;
             display: flex;
             flex-direction: column;
             gap: 24px;
-            margin-bottom: 100px; /* Space for sticky score bar */
+            margin-bottom: 120px; /* Space for sticky bottom bar */
         }
 
-        /* Header logo matching attachment */
+        /* Official Document Header layout */
         .app-header {
             background-color: var(--bg-card);
-            padding: 24px 32px;
+            padding: 32px;
             border-radius: var(--radius);
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 20px;
         }
 
         .header-top {
@@ -95,16 +94,29 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 20px;
         }
 
-        /* Official Logo SVG */
-        .logo-svg {
-            height: 60px;
-            max-width: 100%;
+        /* Image logo using official Kanan image */
+        .logo-img {
+            height: 65px;
+            object-fit: contain;
         }
 
-        /* Form Details */
+        .header-title-container {
+            border-top: 2px solid var(--secondary);
+            padding-top: 16px;
+            text-align: center;
+        }
+
+        .header-title-container h1 {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sections */
         .form-section-card {
             background-color: var(--bg-card);
             border-radius: var(--radius);
@@ -128,7 +140,7 @@
         }
 
         .section-marks {
-            background-color: rgba(40, 70, 149, 0.1);
+            background-color: rgba(40, 70, 149, 0.08);
             color: var(--secondary);
             padding: 4px 12px;
             border-radius: 20px;
@@ -185,7 +197,6 @@
             padding: 20px;
             margin-bottom: 20px;
             background-color: rgba(40, 70, 149, 0.01);
-            transition: var(--transition);
         }
 
         .question-title {
@@ -308,7 +319,7 @@
         .badge-needs-improvement { background-color: rgba(239, 127, 26, 0.15); color: var(--primary); }
         .badge-critical { background-color: rgba(255, 23, 68, 0.15); color: var(--danger); }
 
-        /* Sticky bottom action panel */
+        /* Sticky bottom bar */
         .sticky-score-bar {
             position: fixed;
             bottom: 0;
@@ -329,6 +340,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
         }
 
         .score-value {
@@ -398,7 +411,7 @@
             transform: translateY(0);
         }
 
-        /* Vigilance AI Insights Panel */
+        /* Vigilance Audit insights box */
         .vigilance-audit-box {
             background-color: rgba(40, 70, 149, 0.03);
             border-left: 4px solid var(--secondary);
@@ -423,67 +436,26 @@
 <body>
 
     <div class="container">
-        <!-- Clean Document Header with Kanan.co logo matching user image -->
+        <!-- Clean letterhead-style header with official Kanan logo -->
         <header class="app-header">
             <div class="header-top">
-                <!-- SVG Recreation of Kanan Logo -->
-                <svg class="logo-svg" viewBox="0 0 620 90" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Left Emblem: Globe, Wings & Cradle -->
-                    <g transform="translate(10, 5)">
-                        <!-- Wing Left (Green) -->
-                        <path d="M 60 40 C 30 15, 10 25, 0 30 C 20 40, 45 40, 60 50 C 45 45, 15 45, 5 42 C 20 52, 45 50, 55 58" fill="none" stroke="#009846" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M 50 45 C 30 25, 15 35, 10 38 C 25 45, 40 45, 50 52" fill="none" stroke="#009846" stroke-width="2.5"/>
-                        
-                        <!-- Wing Right (Green) -->
-                        <path d="M 90 40 C 120 15, 140 25, 150 30 C 130 40, 105 40, 90 50 C 105 45, 135 45, 145 42 C 130 52, 105 50, 95 58" fill="none" stroke="#009846" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M 100 45 C 120 25, 135 35, 140 38 C 125 45, 110 45, 100 52" fill="none" stroke="#009846" stroke-width="2.5"/>
-                        
-                        <!-- Gold Cradle -->
-                        <path d="M 55 45 Q 75 70, 95 45 Q 75 60, 55 45" fill="#E19D19"/>
-                        <path d="M 50 38 Q 75 80, 100 38" fill="none" stroke="#E19D19" stroke-width="3"/>
-                        
-                        <!-- Blue Base Support -->
-                        <path d="M 68 53 L 75 75 L 60 70 L 45 80 Q 75 60, 105 80 L 90 70 L 75 75" fill="#284695"/>
-                        <path d="M 75 60 Q 75 75, 40 78 Q 75 68, 75 60" fill="#284695"/>
-                        <path d="M 75 60 Q 75 75, 110 78 Q 75 68, 75 60" fill="#284695"/>
-
-                        <!-- Globe Grid -->
-                        <circle cx="75" cy="30" r="18" fill="#FFFFFF" stroke="#284695" stroke-width="2.5"/>
-                        <!-- Globe Latitudes / Longitudes -->
-                        <path d="M 57 30 L 93 30" stroke="#284695" stroke-width="1.5"/>
-                        <path d="M 75 12 L 75 48" stroke="#284695" stroke-width="1.5"/>
-                        <path d="M 60 21 Q 75 27, 90 21" fill="none" stroke="#284695" stroke-width="1.2"/>
-                        <path d="M 60 39 Q 75 33, 90 39" fill="none" stroke="#284695" stroke-width="1.2"/>
-                        <path d="M 66 16 Q 75 30, 66 44" fill="none" stroke="#284695" stroke-width="1.2"/>
-                        <path d="M 84 16 Q 75 30, 84 44" fill="none" stroke="#284695" stroke-width="1.2"/>
-                        
-                        <!-- Let's Grow Globally Text -->
-                        <text x="75" y="93" font-family="'Poppins', sans-serif" font-size="9" font-weight="700" fill="#284695" text-anchor="middle">Let's Grow Globally</text>
-                    </g>
-                    
-                    <!-- Kanan.co Main Brand Wordmark (Right) -->
-                    <text x="175" y="65" font-family="'Poppins', sans-serif" font-weight="800" font-size="64" fill="#284695">Kanan.co</text>
-                    
-                    <!-- Trademark Symbol R -->
-                    <circle cx="560" cy="22" r="6" fill="none" stroke="#284695" stroke-width="1"/>
-                    <text x="560" y="25" font-family="sans-serif" font-size="8" font-weight="bold" fill="#284695" text-anchor="middle">R</text>
-                </svg>
-
+                <!-- Official Logo image referencing travelwithkanan_logo.png (the blue wings logo) -->
+                <img class="logo-img" src="https://assets.kanan.co/kanan-visa/travelwithkanan_logo.png" alt="Kanan.co Logo">
                 <div style="display: flex; gap: 10px;">
-                    <button class="btn btn-secondary" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
-                    <button class="btn btn-secondary" onclick="openSettingsModal()"><i class="fa-solid fa-cog"></i></button>
+                    <button class="btn btn-secondary" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Theme</button>
+                    <button class="btn btn-secondary" onclick="openSettingsModal()"><i class="fa-solid fa-cog"></i> Settings</button>
                 </div>
             </div>
-            <div style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px;">
-                <h1 style="color: var(--secondary); font-size: 1.5rem; text-align: center; text-transform: uppercase; letter-spacing: 0.5px;">Counsellor Quality Audit Report</h1>
+            <div class="header-title-container">
+                <h1>Counsellor Compliance Audit & Evaluation Report</h1>
             </div>
         </header>
 
-        <!-- Main Form Container (Single Column Document Layout) -->
+        <!-- Main Form Area -->
         <main style="display: flex; flex-direction: column; gap: 24px;">
             <form id="evaluation-form" onsubmit="generateProfessionalPDF(event)">
                 <div id="sections-form-container" style="display: flex; flex-direction: column; gap: 24px;">
-                    <!-- Sections will load dynamically -->
+                    <!-- Sections load dynamically -->
                 </div>
                 
                 <!-- Dynamic Vigilance Insights in Form Bottom -->
@@ -499,13 +471,13 @@
                 <!-- Footer Audit actions -->
                 <div style="background-color: var(--bg-card); padding: 24px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
                     <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
-                    <button type="submit" class="btn btn-orange"><i class="fa-solid fa-file-pdf"></i> Download Official Audit PDF</button>
+                    <button type="submit" class="btn btn-orange"><i class="fa-solid fa-file-pdf"></i> Download Audit PDF</button>
                 </div>
             </form>
         </main>
     </div>
 
-    <!-- Sticky Bottom score bar -->
+    <!-- Sticky Bottom Score & Action bar -->
     <div class="sticky-score-bar">
         <div class="sticky-content">
             <div style="display:flex; align-items:center; gap:16px;">
