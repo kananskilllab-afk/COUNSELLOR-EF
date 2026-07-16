@@ -1114,35 +1114,55 @@
             }
         ];
 
-        // Phrasing dictionary for offline fallback
+        // Large pool of professional, human-like phrases for randomized selections
         const AUDIT_PHRASING = {
             strength: [
                 "Demonstrated excellent client reception sequence and polite welcoming behavior.",
                 "Counsellor was highly attentive and empathetic throughout the counselling session.",
                 "Handled destination counselling exceptionally well by visual map and leaflets briefings.",
                 "Detailed Academics and Test Prep explanations matching KYS portal guidelines.",
-                "Closing pitch highlighted differentiators and captured contact details successfully."
+                "Closing pitch highlighted differentiators and captured contact details successfully.",
+                "Presented founders' backgrounds clearly, establishing high brand credibility.",
+                "Provided structured explanations on batch systems and personalized batch options.",
+                "Successfully established the value of dedicated Relationship Managers to visitors.",
+                "Clearly detailed the academic progression plans and country selection details.",
+                "Addressed student queries patiently and outlined specific test batch timelines."
             ],
             weakness: [
                 "Refreshments offering or personal greeting was slightly delayed upon arrival.",
                 "Lacked visual orientation details on target maps or leaflet briefings.",
                 "CRM real-time notes logging during session was omitted.",
                 "Social media follow recommendation or WhatsApp group creation was missed.",
-                "Tuition fee refund and payment assurances were not fully discussed."
+                "Tuition fee refund and payment assurances were not fully discussed.",
+                "Founders' introductions or company background was not covered in detail.",
+                "Failed to highlight the specialized KYS scholarship portal advantages.",
+                "Omitted key insights about available student loan structures at Kanan.",
+                "Did not review visa pre-departure seminars or detailed landing steps.",
+                "Google review scan or warm thank-you message followup was omitted."
             ],
             remarks: [
                 "Counsellor is highly polite and professional, showing a helpful and supportive attitude.",
                 "Session was structured properly but minor CRM scheduling procedures need training.",
                 "Solid overall knowledge of courses, though client engagement tools can be utilized more.",
                 "A balanced consultation showing high customer satisfaction potential.",
-                "Good conduct and communication flow throughout the audit timeline."
+                "Good conduct and communication flow throughout the audit timeline.",
+                "Client feedback indicates a friendly and accommodating service delivery.",
+                "Excellent presence of mind during destination fee breakdowns.",
+                "The conversation felt natural, helpful, and highly customer-centric.",
+                "Maintained appropriate pace, allowing the student to process details easily.",
+                "Strong counselor commitment shown towards program mapping standards."
             ],
             action: [
                 "Conduct refresher training on KYS portal dashboard features.",
                 "Ensure refreshment offering and QR code contact scan is completed for every student.",
                 "Practice using interactive country maps during program selection briefs.",
                 "Perform CRM remark updates instantly before closing visitor meetings.",
-                "Establish clear next follow-up dates on WhatsApp before student leaves."
+                "Establish clear next follow-up dates on WhatsApp before student leaves.",
+                "Organize parent alignment sessions to secure admissions confirmation.",
+                "Review the official test prep course guides to present timelines clearly.",
+                "Schedule a detailed mock audit session to verify CRM entry speeds.",
+                "Standardize beverage service times to happen within 5 minutes of arrival.",
+                "Verify that the counselor scans the follow-up QR code during closing steps."
             ]
         };
 
@@ -1276,7 +1296,7 @@
                     bodyHtml += `</div>`;
                 } else if (sect.questions) {
                     sect.questions.forEach(q => {
-                        // Append NO and NA dynamically if they are not already custom-coded in options
+                        // Append NO and NA dynamically
                         let optionItemsList = q.options.map((opt, optIdx) => `
                             <div class="option-item" onclick="selectOption('${q.id}', ${opt.marks}, ${optIdx}, this)">
                                 <input type="radio" name="${q.id}" id="opt-${q.id}-${optIdx}" value="${opt.marks}">
@@ -1404,7 +1424,13 @@
             return arr[Math.floor(Math.random() * arr.length)];
         }
 
-        // Generate AI-powered structured human audit report (Strength, Weakness, Remarks, Action Required)
+        // Returns N unique random items from array
+        function getUniqueRandomItems(arr, count) {
+            let shuffled = [...arr].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        // Generate AI-powered structured human audit report with exactly 5 bullets per section
         async function generateVigilanceInsights() {
             const insightsEl = document.getElementById('vigilance-insights');
             insightsEl.innerHTML = `<div style="text-align:center; padding:15px; color:var(--primary);"><i class="fa-solid fa-spinner fa-spin"></i> Auditor is reviewing the session files...</div>`;
@@ -1416,7 +1442,6 @@
 
             await new Promise(r => setTimeout(r, 600));
 
-            // Helper to find areas where candidate excelled (full marks)
             const excelledItems = [];
             FORM_SECTIONS.forEach(s => {
                 if (s.questions) {
@@ -1447,7 +1472,7 @@
                     - REMARKS
                     - ACTION REQUIRED
 
-                    Format each section with 2-3 natural bullet points. Total bullet points must be between 5 and 10.
+                    You MUST output exactly 5 natural, detailed bullet points inside each of the four sections (total of 20 bullet points).
                 `;
 
                 if (isHighAchiever) {
@@ -1483,11 +1508,11 @@
                 }
             }
 
-            // Local human evaluation simulation with high-achiever excel lists
-            let strengths = [getRandomItem(AUDIT_PHRASING.strength), "Maintained consistent eye contact and professional desk discipline."];
-            let weaknesses = [getRandomItem(AUDIT_PHRASING.weakness), "Opportunities to make the CRM inputs more detailed."];
-            let remarks = [getRandomItem(AUDIT_PHRASING.remarks)];
-            let actions = [getRandomItem(AUDIT_PHRASING.action)];
+            // Local human evaluation simulation with exactly 5 unique bullet points per section
+            let strengths = getUniqueRandomItems(AUDIT_PHRASING.strength, 5);
+            let weaknesses = getUniqueRandomItems(AUDIT_PHRASING.weakness, 5);
+            let remarks = getUniqueRandomItems(AUDIT_PHRASING.remarks, 5);
+            let actions = getUniqueRandomItems(AUDIT_PHRASING.action, 5);
 
             let html = `
                 <div class="report-section-block">
@@ -1517,7 +1542,6 @@
             `;
 
             if (isHighAchiever) {
-                // Top Excel listing
                 const top5 = excelledItems.slice(0, 5);
                 html += `
                     <div class="report-section-block" style="border-top:1px dashed var(--border); padding-top:16px; margin-top:16px;">
