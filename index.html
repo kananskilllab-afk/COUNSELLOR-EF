@@ -607,7 +607,7 @@
             <div class="header-top" style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
                 <img class="logo-img" src="logo.png" alt="Kanan.co Logo" id="logo-preview">
                 <div style="display: flex; gap: 10px;">
-                    <button class="btn btn-secondary" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Theme</button>
+                    <button class="btn btn-secondary" onclick="toggleTheme()"><i id="theme-icon" class="fa-solid fa-moon"></i> Theme</button>
                     <button class="btn btn-secondary" onclick="openSettingsModal()"><i class="fa-solid fa-cog"></i> Settings</button>
                 </div>
             </div>
@@ -1216,7 +1216,11 @@
         function loadSettings() {
             const saved = localStorage.getItem('kanan_evaluation_settings');
             if (saved) {
-                appState.settings = JSON.parse(saved);
+                const parsed = JSON.parse(saved);
+                // Merge saved settings ON TOP of defaults so new countries/branches always appear
+                appState.settings.apiKey = parsed.apiKey || '';
+                appState.settings.defaultOfficer = parsed.defaultOfficer || '';
+                // Keep the hardcoded branches/countries list (don't overwrite with stale saved data)
             }
             document.getElementById('settings-api-key').value = appState.settings.apiKey || '';
             document.getElementById('settings-officer').value = appState.settings.defaultOfficer || '';
@@ -1690,14 +1694,32 @@
 
             // ── Helper: Draw CONFIDENTIAL watermark ──
             function drawWatermark(pdfDoc) {
-                pdfDoc.saveGraphicsState();
-                const gState = new pdfDoc.GState({ opacity: 0.06 });
-                pdfDoc.setGState(gState);
-                pdfDoc.setTextColor(40, 70, 149);
-                pdfDoc.setFont("helvetica", "bold");
-                pdfDoc.setFontSize(55);
-                pdfDoc.text("CONFIDENTIAL", width / 2, height / 2, { align: "center", angle: 45 });
-                pdfDoc.restoreGraphicsState();
+                try {
+                    // Modern jsPDF with GState support
+                    if (typeof pdfDoc.saveGraphicsState === 'function') {
+                        pdfDoc.saveGraphicsState();
+                        const gState = new pdfDoc.GState({ opacity: 0.06 });
+                        pdfDoc.setGState(gState);
+                        pdfDoc.setTextColor(40, 70, 149);
+                        pdfDoc.setFont("helvetica", "bold");
+                        pdfDoc.setFontSize(55);
+                        pdfDoc.text("CONFIDENTIAL", width / 2, height / 2, { align: "center", angle: 45 });
+                        pdfDoc.restoreGraphicsState();
+                    } else {
+                        // Fallback for older jsPDF versions
+                        pdfDoc.setTextColor(240, 240, 248);
+                        pdfDoc.setFont("helvetica", "bold");
+                        pdfDoc.setFontSize(55);
+                        pdfDoc.text("CONFIDENTIAL", width / 2, height / 2, { align: "center", angle: 45 });
+                    }
+                } catch(e) {
+                    // Silent fallback if watermark fails
+                    console.warn('Watermark render fallback:', e);
+                    pdfDoc.setTextColor(240, 240, 248);
+                    pdfDoc.setFont("helvetica", "bold");
+                    pdfDoc.setFontSize(55);
+                    pdfDoc.text("CONFIDENTIAL", width / 2, height / 2, { align: "center", angle: 45 });
+                }
             }
 
             // ── Helper: Start a new page with border + watermark ──
