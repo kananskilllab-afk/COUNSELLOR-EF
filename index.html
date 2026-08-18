@@ -1409,19 +1409,19 @@
                         let input = '';
                         if (f.type === 'select') {
                             const options = appState.settings[f.optionsKey] || [];
-                            input = `<select class="form-control" id="meta-${f.id}" onchange="updateMeta('${f.id}', this.value)" required>
+                            input = `<select class="form-control" id="meta-${f.id}" onchange="updateMeta('${f.id}', this.value)" ${f.required ? 'required' : ''}>
                                 ${options.map(o => `<option value="${o}">${o}</option>`).join('')}
                             </select>`;
                         } else if (f.type === 'time') {
                             input = `
                                 <div class="time-input-wrapper">
-                                    <input type="time" class="form-control" id="meta-${f.id}" oninput="updateMeta('${f.id}', this.value)" required>
+                                    <input type="time" class="form-control" id="meta-${f.id}" oninput="updateMeta('${f.id}', this.value)" ${f.required ? 'required' : ''}>
                                     <button type="button" class="btn btn-secondary btn-now" onclick="setCurrentTime('${f.id}')">Now</button>
                                 </div>
                             `;
                         } else {
                             const defaultVal = f.id === 'officer' ? appState.settings.defaultOfficer : (f.id === 'date' ? new Date().toISOString().split('T')[0] : '');
-                            input = `<input type="${f.type}" class="form-control" id="meta-${f.id}" value="${defaultVal}" oninput="updateMeta('${f.id}', this.value)" required>`;
+                            input = `<input type="${f.type}" class="form-control" id="meta-${f.id}" value="${defaultVal}" oninput="updateMeta('${f.id}', this.value)" ${f.required ? 'required' : ''}>`;
                             if (defaultVal) {
                                 updateMeta(f.id, defaultVal);
                             }
