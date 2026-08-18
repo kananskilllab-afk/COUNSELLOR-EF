@@ -713,6 +713,7 @@
                 fields: [
                     { id: "officer", label: "Vigilance Officer", type: "text", required: true },
                     { id: "counsellor", label: "Counsellor Name", type: "text", required: true },
+                    { id: "assocCounsellor", label: "Associate Counsellor Name", type: "text", required: false },
                     { id: "date", label: "Date", type: "date", required: true },
                     { id: "timeIn", label: "Time In", type: "time", required: true },
                     { id: "timeOut", label: "Time Out", type: "time", required: true },
@@ -753,7 +754,7 @@
             {
                 id: 2,
                 name: "Conduct Quality",
-                maxMarks: 5,
+                maxMarks: 7,
                 questions: [
                     {
                         id: "q3",
@@ -784,6 +785,17 @@
                         options: [
                             { text: "Yes", marks: 2 },
                             { text: "No", marks: 0 }
+                        ]
+                    },
+                    {
+                        id: "q33",
+                        text: "Q33. Whether Dual Counselling and Counselling Recording were done?",
+                        max: 2,
+                        options: [
+                            { text: "Both Yes – Dual Counselling: Yes | Recording: Yes", marks: 2 },
+                            { text: "Dual Counselling Yes, Recording No – Dual Counselling: Yes | Recording: No", marks: 1 },
+                            { text: "Dual Counselling No, Recording Yes – Dual Counselling: No | Recording: Yes", marks: 1 },
+                            { text: "Both No – Dual Counselling: No | Recording: No", marks: 0 }
                         ]
                     }
                 ]
@@ -923,16 +935,16 @@
             {
                 id: 8,
                 name: "Financials",
-                maxMarks: 4,
+                maxMarks: 3,
                 questions: [
                     {
                         id: "q15",
                         text: "Q15. Did they explain cost of living and overall budget/ROI?",
-                        max: 3,
+                        max: 2,
                         options: [
-                            { text: "Both explained", marks: 3 },
-                            { text: "Cost of living explained, budget/ROI not covered", marks: 1.5 },
-                            { text: "Budget/ROI explained, cost of living not covered", marks: 1.5 },
+                            { text: "Both explained", marks: 2 },
+                            { text: "Cost of living explained, budget/ROI not covered", marks: 1 },
+                            { text: "Budget/ROI explained, cost of living not covered", marks: 1 },
                             { text: "Neither done", marks: 0 }
                         ]
                     },
@@ -956,11 +968,11 @@
                     {
                         id: "q17",
                         text: "Q17. Did they explain the visa process and pre-departure seminar?",
-                        max: 3,
+                        max: 2,
                         options: [
-                            { text: "Both explained", marks: 3 },
-                            { text: "Visa process explained, pre-departure seminar not mentioned", marks: 1.5 },
-                            { text: "Pre-departure seminar mentioned, visa process not explained", marks: 1.5 },
+                            { text: "Both explained", marks: 2 },
+                            { text: "Visa process explained, pre-departure seminar not mentioned", marks: 1 },
+                            { text: "Pre-departure seminar mentioned, visa process not explained", marks: 1 },
                             { text: "Neither done", marks: 0 }
                         ]
                     },
@@ -1189,6 +1201,7 @@
                 if (answers.q27 === 2) pool.push("giving a proper campus tour, which gives the family a real feel for the facilities and learning environment");
                 if (answers.q28 >= 1.5) pool.push("updating CRM remarks and clearly communicating the next follow-up date, keeping the pipeline organized");
                 if (answers.q29 === 1) pool.push("arranging or scheduling a meeting with the parents, ensuring all stakeholders are aligned for the admissions decision");
+                if (answers.q33 >= 1.5) pool.push("conducting dual counselling and recording the session — this ensures full audit transparency and quality compliance");
                 // Generic fillers if not enough context
                 pool.push("showing a professional and helpful attitude throughout the counselling session");
                 pool.push("maintaining a clean and organized desk, creating a professional environment for the discussion");
@@ -1219,6 +1232,7 @@
                 if (answers.q26 !== undefined && answers.q26 < 1.5) pool.push("the closing sequence — sending a thank-you message and requesting a Google review shows professionalism and helps with branding");
                 if (answers.q27 !== undefined && answers.q27 === 0) pool.push("campus tour — walking the family through the facility leaves a strong positive impression");
                 if (answers.q28 !== undefined && answers.q28 < 1.5) pool.push("CRM follow-up scheduling — clearly defining and logging the next contact date is important for pipeline management");
+                if (answers.q33 !== undefined && answers.q33 < 1.5) pool.push("dual counselling or session recording — both are crucial for quality assurance and mentor review");
                 // Generic fillers
                 pool.push("pacing the session better so that no single topic feels rushed or overlooked");
                 pool.push("using more visual aids and printed materials to make the session interactive and engaging");
@@ -1779,11 +1793,12 @@
                 <div class="preview-meta-grid">
                     <div>
                         <div class="preview-row"><span>Counsellor Name:</span><b>${meta.counsellor}</b></div>
+                        <div class="preview-row"><span>Associate Counsellor:</span><b>${meta.assocCounsellor || 'N/A'}</b></div>
                         <div class="preview-row"><span>Vigilance Officer:</span><b>${meta.officer}</b></div>
                         <div class="preview-row"><span>Branch Location:</span><b>${meta.branch || ''}</b></div>
-                        <div class="preview-row"><span>Product:</span><b>${meta.product || ''}</b></div>
                     </div>
                     <div>
+                        <div class="preview-row"><span>Product:</span><b>${meta.product || ''}</b></div>
                         <div class="preview-row"><span>Date:</span><b>${meta.date || ''}</b></div>
                         <div class="preview-row"><span>Time Scope:</span><b>${meta.timeIn || ''} - ${meta.timeOut || ''}</b></div>
                         <div class="preview-row"><span>Destination:</span><b>${meta.country || ''}</b></div>
@@ -1981,9 +1996,9 @@
             doc.setFontSize(9);
             const metaRows = [
                 ["Counsellor Name:", meta.counsellor || "", "Date:", meta.date || ""],
-                ["Vigilance Officer:", meta.officer || "", "Time:", `${meta.timeIn || ''} – ${meta.timeOut || ''}`],
-                ["Branch/Location:", meta.branch || "", "Destination:", meta.country || ""],
-                ["Product Discussed:", meta.product || "", "", ""]
+                ["Assoc. Counsellor:", meta.assocCounsellor || "N/A", "Time:", `${meta.timeIn || ''} – ${meta.timeOut || ''}`],
+                ["Vigilance Officer:", meta.officer || "", "Destination:", meta.country || ""],
+                ["Branch/Location:", meta.branch || "", "Product Discussed:", meta.product || ""]
             ];
 
             metaRows.forEach(row => {
